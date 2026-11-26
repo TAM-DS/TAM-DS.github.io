@@ -1,5 +1,114 @@
 window.PROJECTS = [
   {
+    "id": "dealforce",
+    "name": "DEALForce",
+    "sector": "Capital markets & Texas energy",
+    "category": "Evidence-linked ERCOT research",
+    "status": "Interactive research demo",
+    "summary": "Ask what could change an investment conclusion, recalculate the economics and require a fresh human review.",
+    "proof": "Nine automated tests; source-to-claim walkthrough; a reproducible downside reverses the screening result.",
+    "scope": "Synthetic project economics · scripted roles",
+    "repo": "https://github.com/TAM-DS/DEALForce",
+    "evidence": "https://github.com/TAM-DS/DEALForce/blob/main/docs/visual-walkthrough.md",
+    "evidenceLabel": "Explore the visual walkthrough",
+    "problems": [
+      "auditability",
+      "operations",
+      "delivery"
+    ],
+    "capabilities": [
+      "decisions",
+      "governance",
+      "experience"
+    ],
+    "stack": "JavaScript · deterministic NPV / IRR · SHA-256 evidence records · static web UI",
+    "brief": [
+      [
+        "Pain point",
+        "A polished investment narrative can hide which assumptions drive the conclusion and which evidence is still missing."
+      ],
+      [
+        "Architecture decision",
+        "Separate deterministic screening from source context, synthetic assumptions and a named human review tied to the current snapshot."
+      ],
+      [
+        "Trade-off",
+        "A keyless static demo makes the workflow easy to inspect, while live agents, source ingestion and server-side identity remain future work."
+      ],
+      [
+        "Failure / risk",
+        "A changed scenario can make an earlier sign-off stale; a source about market design can be mistaken for proof of project revenue."
+      ],
+      [
+        "Control",
+        "Verify local evidence-record hashes, expose claim limits, bind reviews to project assumptions and invalidate sign-off when the scenario changes."
+      ],
+      [
+        "Evidence",
+        "Bluebonnet changes from $6.83m NPV / 12.3% IRR to −$5.14m / 8.5% under the 35% realization and 12-month delay preset. Nine model and local integrity tests pass. Screenshots pair an ERCOT notice with its bounded E01 interpretation."
+      ],
+      [
+        "Business consequence",
+        "Let a reviewer see why the thesis changes and which commercial evidence is required before advancing diligence."
+      ]
+    ],
+    "limit": "All projects and economics are synthetic. Research roles are scripted; source context is not a price forecast. Browser-local reviews do not authenticate people or authorize investments, and the local hash chain can be rewritten. Jackline is not integrated into this demo."
+  },
+  {
+    "id": "jackline",
+    "name": "Jackline",
+    "sector": "Agent runtime governance",
+    "category": "Authority at the tool-call boundary",
+    "status": "Self-hosted runtime reference",
+    "summary": "Check scoped authority, policy, review and budgets before an integrated agent tool call executes.",
+    "proof": "Signed task grants, Ed25519 reviewer approvals, durable execution intent and a replayable signed ledger.",
+    "scope": "Single-host integration boundary · offline scripted demo",
+    "repo": "https://github.com/TAM-DS/jackline",
+    "evidence": "https://github.com/TAM-DS/jackline/blob/main/docs/enforcement.md",
+    "evidenceLabel": "Read the enforcement contract",
+    "problems": [
+      "authority",
+      "auditability",
+      "resilience"
+    ],
+    "capabilities": [
+      "governance",
+      "reliability"
+    ],
+    "stack": "Python · TOML policy · MCP stdio proxy · Ed25519 approvals · HMAC ledger",
+    "brief": [
+      [
+        "Pain point",
+        "Agent capability can exceed task authority, while retries, weak approval identity and missing execution evidence compound the risk."
+      ],
+      [
+        "Architecture decision",
+        "Route tool and bounded model calls through a governed session with scoped grants, deterministic rules, approvals, budgets and a signed decision ledger."
+      ],
+      [
+        "Trade-off",
+        "Single-host local storage supports inspectable coordination; distributed operation and SSO / KMS integrations remain roadmap work."
+      ],
+      [
+        "Failure / risk",
+        "A crash after invocation can leave the business outcome unknown. Direct calls can bypass the integration boundary."
+      ],
+      [
+        "Control",
+        "Persist intent before invocation, return uncertain outcomes without automatic retry, verify separately signed reviewer decisions and recheck authority after review."
+      ],
+      [
+        "Evidence",
+        "The offline rogue-agent scenario demonstrates denied credential, exfiltration and trading attempts, simulated human decisions, throttling and a budget halt. The repository documents secure-mode approval setup, tests and replay behavior."
+      ],
+      [
+        "Business consequence",
+        "Give an operator an inspectable decision boundary while preserving the difference between an attempted call and a verified business outcome."
+      ]
+    ],
+    "limit": "Only integrated calls are governed; this is not an OS sandbox. Model spend bounds require accurate prices and provider-enforced request bounds. The offline demo model and approvals are scripted. Destination idempotency is required for exactly-once business effects; external anchors are needed for tail-truncation detection."
+  },
+  {
     "id": "deadbolt",
     "name": "DeadBolt",
     "sector": "Developer security & AI agents",

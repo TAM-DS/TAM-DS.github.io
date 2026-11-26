@@ -28,3 +28,6 @@ h1,h2,.ledger-title,.flagship .flagship-hook{color:var(--accent)}.hero{border-to
 
 /* Keep the shared professional headline readable on desktop and mobile. */
 .identity{min-width:0}.identity small{max-width:660px;white-space:normal;line-height:1.5;font-size:.72rem;letter-spacing:.04em}.identity>span:last-child{min-width:0}.hero .eyebrow{line-height:1.7}
+
+/* Latest project evidence uses the established blue portfolio palette. */
+.latest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.latest-project{border:1px solid var(--line);background:var(--panel);min-width:0}.latest-project>a{display:block;padding:16px;border-bottom:1px solid var(--line);background:#080f1d}.latest-project img{display:block;width:100%;height:auto;max-height:400px;object-fit:contain}.latest-copy{padding:28px}.latest-copy h3{font-size:1.6rem;line-height:1.3;margin:14px 0}.latest-copy>p{color:var(--muted);margin-top:16px}.latest-copy strong{color:var(--text)}.latest-copy .actions{margin-top:24px;align-items:center}.latest-copy .evidence-note{font-size:.875rem}@media(max-width:760px){.latest-grid{grid-template-columns:1fr}.latest-copy{padding:22px}}
