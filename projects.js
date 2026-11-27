@@ -4,9 +4,9 @@ window.PROJECTS = [
     "name": "DEALForce",
     "sector": "Capital markets & Texas energy",
     "category": "Evidence-linked ERCOT research",
-    "status": "Interactive research demo",
+    "status": "Research demo + governed local release",
     "summary": "Ask what could change an investment conclusion, recalculate the economics and require a fresh human review.",
-    "proof": "Nine automated tests; source-to-claim walkthrough; a reproducible downside reverses the screening result.",
+    "proof": "Nine JavaScript model tests and 17 Python integration tests; recorded expired-approval denial and revision-bound release.",
     "scope": "Synthetic project economics · scripted roles",
     "repo": "https://github.com/TAM-DS/DEALForce",
     "evidence": "https://github.com/TAM-DS/DEALForce/blob/main/docs/visual-walkthrough.md",
@@ -21,7 +21,7 @@ window.PROJECTS = [
       "governance",
       "experience"
     ],
-    "stack": "JavaScript · deterministic NPV / IRR · SHA-256 evidence records · static web UI",
+    "stack": "JavaScript · deterministic NPV / IRR · SHA-256 evidence records · static web UI · optional Python service · Jackline · Ed25519 reviewer signatures",
     "brief": [
       [
         "Pain point",
@@ -29,11 +29,11 @@ window.PROJECTS = [
       ],
       [
         "Architecture decision",
-        "Separate deterministic screening from source context, synthetic assumptions and a named human review tied to the current snapshot."
+        "Separate deterministic economics and evidence context from release authority. The optional local service freezes the brief and binds a reviewer signature to its exact hash and server revision."
       ],
       [
         "Trade-off",
-        "A keyless static demo makes the workflow easy to inspect, while live agents, source ingestion and server-side identity remain future work."
+        "Keep a keyless static demo for exploration; optional governed release needs a local Python service and separate reviewer keys. Live research agents, source ingestion and enterprise identity remain outside scope."
       ],
       [
         "Failure / risk",
@@ -41,18 +41,18 @@ window.PROJECTS = [
       ],
       [
         "Control",
-        "Verify local evidence-record hashes, expose claim limits, bind reviews to project assumptions and invalidate sign-off when the scenario changes."
+        "Verify evidence-record hashes, expose claim limits and require a fresh signed decision after revision changes. Jackline checks current authority and approval expiry before the release tool executes."
       ],
       [
         "Evidence",
-        "Bluebonnet changes from $6.83m NPV / 12.3% IRR to −$5.14m / 8.5% under the 35% realization and 12-month delay preset. Nine model and local integrity tests pass. Screenshots pair an ERCOT notice with its bounded E01 interpretation."
+        "Bluebonnet changes from $6.83m NPV / 12.3% IRR to −$5.14m / 8.5% under 35% realization and a 12-month delay. Nine model tests and 17 Python integration tests cover the modes. Recorded screenshots show an expired approval denied and revision 2 released while revision 1 is stale."
       ],
       [
         "Business consequence",
         "Let a reviewer see why the thesis changes and which commercial evidence is required before advancing diligence."
       ]
     ],
-    "limit": "All projects and economics are synthetic. Research roles are scripted; source context is not a price forecast. Browser-local reviews do not authenticate people or authorize investments, and the local hash chain can be rewritten. Jackline is not integrated into this demo."
+    "limit": "All projects and economics are synthetic; research roles are scripted. The keyless static demo retains unauthenticated browser-local review. Optional local governed mode uses separate reviewer keys and server revisions to authorize exact research-document release. No investment or trading authority, enterprise SSO or production deployment is claimed."
   },
   {
     "id": "jackline",
@@ -61,8 +61,8 @@ window.PROJECTS = [
     "category": "Authority at the tool-call boundary",
     "status": "Self-hosted runtime reference",
     "summary": "Check scoped authority, policy, review and budgets before an integrated agent tool call executes.",
-    "proof": "Signed task grants, Ed25519 reviewer approvals, durable execution intent and a replayable signed ledger.",
-    "scope": "Single-host integration boundary · offline scripted demo",
+    "proof": "Ed25519 reviewer approvals, durable execution intent and a signed ledger; implemented DEALForce release integration and DeadBolt CI scanning.",
+    "scope": "Single-host runtime · local release integration",
     "repo": "https://github.com/TAM-DS/jackline",
     "evidence": "https://github.com/TAM-DS/jackline/blob/main/docs/enforcement.md",
     "evidenceLabel": "Read the enforcement contract",
@@ -99,7 +99,7 @@ window.PROJECTS = [
       ],
       [
         "Evidence",
-        "The offline rogue-agent scenario demonstrates denied credential, exfiltration and trading attempts, simulated human decisions, throttling and a budget halt. The repository documents secure-mode approval setup, tests and replay behavior."
+        "The standalone scripted demo records denied calls, throttling and budget halt. DEALForce integrates separately signed reviewer decisions for exact-document release, with screenshots of expiry denial, successful revision 2 release and stale revision 1. Jackline’s CI runs the published DeadBolt Action."
       ],
       [
         "Business consequence",
@@ -115,7 +115,7 @@ window.PROJECTS = [
     "category": "Secret and agent-authority scanning",
     "status": "Published GitHub Action",
     "summary": "Find leaked credentials and risky agent configurations before commit or build, with remediation kept under human control.",
-    "proof": "Marketplace Action v0.1.0; 60 tests; 30 findings in the synthetic demo.",
+    "proof": "Marketplace Action v0.1.0; 60 tests; 30 synthetic findings; used in Jackline’s CI.",
     "scope": "Offline core · Mac/Linux CLI · Linux CI",
     "repo": "https://github.com/TAM-DS/deadbolt",
     "evidence": "https://github.com/marketplace/actions/deadbolt-secret-agent-authority-scan",
@@ -153,7 +153,7 @@ window.PROJECTS = [
       ],
       [
         "Evidence",
-        "Published v0.1.0 Marketplace Action, 60 automated tests, Python 3.10–3.13 Linux CI and a synthetic demo with 30 findings. Text, JSON and SARIF outputs support local and CI review."
+        "Published v0.1.0 Marketplace Action, 60 automated tests, Python 3.10–3.13 Linux CI and a synthetic demo with 30 findings. Text, JSON and SARIF outputs support local and CI review. Jackline’s CI invokes TAM-DS/deadbolt@v0.1.0 with fail-on: low."
       ],
       [
         "Business consequence",

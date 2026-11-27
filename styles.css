@@ -31,3 +31,10 @@ h1,h2,.ledger-title,.flagship .flagship-hook{color:var(--accent)}.hero{border-to
 
 /* Latest project evidence uses the established blue portfolio palette. */
 .latest-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}.latest-project{border:1px solid var(--line);background:var(--panel);min-width:0}.latest-project>a{display:block;padding:16px;border-bottom:1px solid var(--line);background:#080f1d}.latest-project img{display:block;width:100%;height:auto;max-height:400px;object-fit:contain}.latest-copy{padding:28px}.latest-copy h3{font-size:1.6rem;line-height:1.3;margin:14px 0}.latest-copy>p{color:var(--muted);margin-top:16px}.latest-copy strong{color:var(--text)}.latest-copy .actions{margin-top:24px;align-items:center}.latest-copy .evidence-note{font-size:.875rem}@media(max-width:760px){.latest-grid{grid-template-columns:1fr}.latest-copy{padding:22px}}
+
+/* Accessible lifecycle table; scroll within the region on narrow screens. */
+.lifecycle-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px}
+.lifecycle-table{border-collapse:collapse;width:100%;min-width:600px;background:var(--panel);text-align:left}
+.lifecycle-table caption{text-align:left;padding:16px 22px;color:var(--muted);font-size:.875rem}
+.lifecycle-table th,.lifecycle-table td{padding:18px 22px;border-top:1px solid var(--line);vertical-align:top}
+.lifecycle-table thead th{color:var(--accent);font-size:.875rem}.lifecycle-table tbody th{font-weight:500;width:24%}.lifecycle-table td:nth-child(2){width:20%}
