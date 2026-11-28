@@ -1,4 +1,4 @@
-# Tracy Anne Griffin Manning — AI Solutions Engineering & Technical Sales | Enterprise Discovery to Deployment | Advisory & Governance | Business Value First
+# Tracy Anne Griffin Manning — Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance
 
 Public portfolio: https://tam-ds.github.io/
 

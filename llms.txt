@@ -1,14 +1,14 @@
 # Tracy Anne Griffin Manning
 
-> Understand the workflow. Then build the AI. AI solutions engineering and technical sales professional in Austin, Texas, focused on governed agentic AI, enterprise cloud architecture, and inspectable decision evidence.
+> Understand the workflow. Then build the AI. Data and AI solutions engineering, technical sales and advisory professional in Austin, Texas, focused on governed agentic AI, enterprise cloud architecture, and inspectable decision evidence.
 
 ## Identity and professional focus
 
 - Name: Tracy Anne Griffin Manning; professional short name: Tracy Manning.
 - Current practice: Founder, Apex AI|ML Engineering LLC.
-- Focus: AI Solutions Engineering & Technical Sales | Enterprise Discovery to Deployment | Advisory & Governance | Business Value First.
-- Technical foundation: Python, AWS, GCP, SQL, Terraform, IAM, GitHub OIDC, Docker, CI/CD, and governed agentic systems.
-- Location: Based in Austin. Open to in-office or hybrid opportunities within Texas and meaningful business travel.
+- Focus: Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance.
+- Technical foundation: SQL, Python, PySpark, Databricks, AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, CI/CD, and governed agentic systems.
+- Location: Based in Austin. Open to remote roles, Texas hybrid or in-office opportunities, and regular on-site travel.
 - Email: tmanning@post.harvard.edu.
 
 ## Site pages
@@ -18,6 +18,8 @@
 - [Architecture and governance](https://tam-ds.github.io/approach.html): Decision authority, current evidence, execution controls, recovery, and availability.
 
 ## Selected engineering evidence
+
+- [Idempotent Data Engineering with SQL and DuckDB](https://github.com/TAM-DS/idempotent-data-engineering): SQL-only warehouse rebuild, dimensional modeling, analytical marts and snapshot MERGE. Documented rerun limits; a local reference pipeline, not a production-scale reliability claim.
 
 - [DeadBolt](https://github.com/TAM-DS/deadbolt): Published v0.1.0 GitHub Marketplace Action and offline Mac/Linux CLI for secret and agent-config scanning. Includes SARIF output, content-hashed proposals and a human decision ledger; never uses discovered credentials or executes remediation. Sixty automated tests and a 30-finding synthetic demo. Authority is estimated, effective access unknown, and full ledger-rewrite detection requires a separately trusted head.
 - [DeadBolt Marketplace Action](https://github.com/marketplace/actions/deadbolt-secret-agent-authority-scan): Add the scanner to a GitHub Actions workflow.
