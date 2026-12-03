@@ -27,7 +27,7 @@ PERSON = {
         ('Research Desk', 'capital-markets-research-desk'), ('Investment Gems', 'investment-gems'), ('Paper Trading Floor', 'paper-trading-floor')]],
 }
 
-FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="4" fill="#58a6ff"/><path d="M9 11h22v4h-9v16h-4V15H9z" fill="#0d1117"/></svg>'
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="4" fill="#c6ec7b"/><path d="M9 11h22v4h-9v16h-4V15H9z" fill="#152016"/></svg>'
 from urllib.parse import quote
 ICON_URL = 'data:image/svg+xml,' + quote(FAVICON, safe='')
 
