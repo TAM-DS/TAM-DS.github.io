@@ -27,7 +27,7 @@ PERSON = {
         ('Research Desk', 'capital-markets-research-desk'), ('Investment Gems', 'investment-gems'), ('Paper Trading Floor', 'paper-trading-floor')]],
 }
 
-FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="4" fill="#c6ec7b"/><path d="M9 11h22v4h-9v16h-4V15H9z" fill="#152016"/></svg>'
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="4" fill="#bd93f9"/><path d="M9 11h22v4h-9v16h-4V15H9z" fill="#282a36"/></svg>'
 from urllib.parse import quote
 ICON_URL = 'data:image/svg+xml,' + quote(FAVICON, safe='')
 
@@ -50,7 +50,7 @@ def page(filename, title, desc, active, body, scripts=''):
     for asset in ('projects.js', 'explorer.js'):
         scripts = scripts.replace(f'src="{asset}"', f'src="{asset}?v={ASSET_VERSION}"')
     ROOT.joinpath(filename).write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#101416"><meta name="robots" content="index, follow"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{ORIGIN}{path}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" type="image/svg+xml" href="{ICON_URL}"><link rel="stylesheet" href="styles.css?v={ASSET_VERSION}"><script type="application/ld+json">{json.dumps(PERSON, ensure_ascii=False)}</script>{scripts}</head><body>{header(active)}{body}{footer()}</body></html>''')
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#282a36"><meta name="robots" content="index, follow"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{ORIGIN}{path}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" type="image/svg+xml" href="{ICON_URL}"><link rel="stylesheet" href="styles.css?v={ASSET_VERSION}"><script type="application/ld+json">{json.dumps(PERSON, ensure_ascii=False)}</script>{scripts}</head><body>{header(active)}{body}{footer()}</body></html>''')
 
 PROJECTS = json.loads(ROOT.joinpath('projects.js').read_text().split('=', 1)[1].strip().rstrip(';'))
 PERSON['subjectOf'] = [{'@type': 'SoftwareSourceCode', 'name': p['name'], 'url': p['repo']} for p in PROJECTS[:10]]
