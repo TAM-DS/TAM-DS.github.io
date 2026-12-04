@@ -361,6 +361,61 @@ window.PROJECTS = [
     "limit": "AWS DEV proof, not a customer-production system. TEST and PROD identities remain permissionless; approver authentication is external to v1."
   },
   {
+    "id": "ads-measurement-lakehouse",
+    "name": "Ads Measurement Lakehouse",
+    "sector": "Data engineering · ad-supported streaming",
+    "category": "Kafka to Apache Iceberg",
+    "status": "Runs with pip · CI on Kafka, S3 and Spark",
+    "summary": "Bill advertisers for what aired, through late, duplicate and out-of-order beacons, and prove an erasure on disk.",
+    "proof": "7,212 impressions billed, 7,212 aired, through a simulated connected-TV outage and a consumer killed mid-batch.",
+    "scope": "Synthetic beacons · every claim checked in CI",
+    "repo": "https://github.com/TAM-DS/ads-measurement-lakehouse",
+    "evidence": "https://github.com/TAM-DS/ads-measurement-lakehouse#readme",
+    "evidenceLabel": "Read the phase-by-phase results",
+    "problems": [
+      "auditability",
+      "resilience",
+      "operations"
+    ],
+    "capabilities": [
+      "reliability",
+      "governance",
+      "cloud"
+    ],
+    "stack": "Python · PyIceberg · DuckDB · Apache Iceberg · Kafka (Redpanda) · Avro schema registry · Iceberg REST catalog · S3 · Spark 3.5",
+    "brief": [
+      [
+        "Pain point",
+        "Connected TVs send beacons late, twice and out of order. Bill by arrival time and invoices go wrong; delete a viewer and the rows stay in old files."
+      ],
+      [
+        "Architecture decision",
+        "Partition by when the ad aired, publish through write-audit-publish branches, store Kafka offsets in Iceberg after the data, and close each day's invoice on the event-time watermark."
+      ],
+      [
+        "Trade-off",
+        "A Python pipeline anyone can run without a JVM, with Spark brought in on the same tables for merge-on-read deletes and native maintenance."
+      ],
+      [
+        "Failure / risk",
+        "A bad batch reaching billing; a crash double-counting; a late beacon editing a sent invoice; an erasure that only hides rows."
+      ],
+      [
+        "Control",
+        "SQL audits on a branch before publish; idempotent loads; immutable invoices with adjustments for late data; erasure proven by reading every Parquet file and manifest on disk."
+      ],
+      [
+        "Evidence",
+        "A corrupted batch never reached main. After a mid-batch crash, every beacon landed once and invoices matched what aired, with the same numbers against real Kafka. A merge-on-read delete left a viewer in 9 data files until Spark's maintenance removed every trace."
+      ],
+      [
+        "Business consequence",
+        "Billing an advertiser can trust, and a privacy erasure a regulator can be shown, built on the open table format that began at Netflix."
+      ]
+    ],
+    "limit": "Synthetic beacon data. Kafka, the REST catalog, S3 and Spark run in CI; object storage there is an S3 emulator, not AWS S3. One consumer process. Pacing is a signal, not an ad server."
+  },
+  {
     "id": "databricks-ai-ready-lakehouse",
     "name": "Databricks AI-Ready Lakehouse",
     "sector": "Data engineering",
