@@ -80,7 +80,9 @@ ROOT.joinpath('llms.txt').write_text(f'''# Tracy Anne Griffin Manning
 - Name: Tracy Anne Griffin Manning; professional short name: Tracy Manning.
 - Current practice: Founder, Apex AI|ML Engineering LLC.
 - Focus: Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance.
-- Technical foundation: SQL, Python, PySpark, Databricks, AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, CI/CD, and governed agentic systems.
+- Data engineering: SQL, Python, DuckDB, Apache Spark (PySpark), Apache Iceberg, Apache Kafka, and Databricks.
+- Cloud and delivery: AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, and CI/CD.
+- AI development: OpenAI APIs and Agents SDK for application development. OpenAI Codex, Claude Code, and Claude Cowork support coding and knowledge workflows.
 - Location: Based in Austin. Open to remote roles, Texas hybrid or in-office opportunities, and regular on-site travel.
 - Email: tmanning@post.harvard.edu.
 
@@ -158,9 +160,17 @@ Site aligned November 17, 2026 with the current profile README and upgraded repo
 This is the public professional website at https://tam-ds.github.io/. Machine-readable metadata and llms.txt describe the selected evidence and its scope.
 ''')
 with ROOT.joinpath('llms.txt').open('a') as f:
-    f.write('\n## Current featured lineup — November 27, 2026\n\n')
+    f.write('\n## Current featured lineup\n\n')
     for p in PROJECTS[:10]:
-        f.write('- [' + p['name'] + '](' + p['repo'] + '): ' + p['summary'] + ' ' + p['limit'] + '\n')
+        summary = p['summary']
+        if p['id'] == 'ads-measurement-lakehouse':
+            summary += (
+                ' The synthetic outage demo reconciled 7,212 billed impressions to 7,212 that aired.'
+                ' The streaming demo tests recovery after a mid-batch consumer crash and records late arrivals as invoice adjustments.'
+                ' Apache Spark verifies results on the same Iceberg tables. See the [phase-by-phase results]('
+                + p['evidence'] + ').'
+            )
+        f.write('- [' + p['name'] + '](' + p['repo'] + '): ' + summary + ' ' + p['limit'] + '\n')
 
 print('Generated three pages, Person JSON-LD, robots.txt, and root llms.txt.')
 

@@ -7,7 +7,9 @@
 - Name: Tracy Anne Griffin Manning; professional short name: Tracy Manning.
 - Current practice: Founder, Apex AI|ML Engineering LLC.
 - Focus: Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance.
-- Technical foundation: SQL, Python, PySpark, Databricks, AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, CI/CD, and governed agentic systems.
+- Data engineering: SQL, Python, DuckDB, Apache Spark (PySpark), Apache Iceberg, Apache Kafka, and Databricks.
+- Cloud and delivery: AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, and CI/CD.
+- AI development: OpenAI APIs and Agents SDK for application development. OpenAI Codex, Claude Code, and Claude Cowork support coding and knowledge workflows.
 - Location: Based in Austin. Open to remote roles, Texas hybrid or in-office opportunities, and regular on-site travel.
 - Email: tmanning@post.harvard.edu.
 
@@ -84,7 +86,7 @@ Site aligned November 17, 2026 with the current profile README and upgraded repo
 
 This is the public professional website at https://tam-ds.github.io/. Machine-readable metadata and llms.txt describe the selected evidence and its scope.
 
-## Current featured lineup — November 27, 2026
+## Current featured lineup
 
 - [DEALForce](https://github.com/TAM-DS/DEALForce): Ask what could change an investment conclusion, recalculate the economics and require a fresh human review. All projects and economics are synthetic; research roles are scripted. The keyless static demo retains unauthenticated browser-local review. Optional local governed mode uses separate reviewer keys and server revisions to authorize exact research-document release. No investment or trading authority, enterprise SSO or production deployment is claimed.
 - [Jackline](https://github.com/TAM-DS/jackline): Check scoped authority, policy, review and budgets before an integrated agent tool call executes. Only integrated calls are governed; this is not an OS sandbox. Model spend bounds require accurate prices and provider-enforced request bounds. The offline demo model and approvals are scripted. Destination idempotency is required for exactly-once business effects; external anchors are needed for tail-truncation detection.
@@ -93,6 +95,6 @@ This is the public professional website at https://tam-ds.github.io/. Machine-re
 - [FirstSync](https://github.com/TAM-DS/firstsync): Bring customer data into a B2B product through reviewed mappings, dry-runs and controlled migration. No customers. Hosted demo uses synthetic orgs and precomputed model proposals; downstream engines run server-side. Salesforce REST validation is mocked, not a live-org proof.
 - [SignalDesk](https://github.com/TAM-DS/signaldesk-acquisition-intelligence): Turn OpenAI-powered company research into evidence-linked, human-reviewed decisions with bounded Salesforce access. Local single-user reference application without authentication. Salesforce proof is a limited developer-operated run on synthetic Leads; automated provider tests are mocked. Citation provenance does not prove claim accuracy. Delivery is simulated; no autonomous CRM writes, production deployment or measured customer ROI.
 - [Agent Foundry](https://github.com/TAM-DS/agent-foundry): An agent can become more capable without quietly becoming more powerful. AWS DEV proof, not a customer-production system. TEST and PROD identities remain permissionless; approver authentication is external to v1.
-- [Ads Measurement Lakehouse](https://github.com/TAM-DS/ads-measurement-lakehouse): Bill advertisers for what aired, through late, duplicate and out-of-order beacons, and prove an erasure on disk. Synthetic beacon data. Kafka, the REST catalog, S3 and Spark run in CI; object storage there is an S3 emulator, not AWS S3. One consumer process. Pacing is a signal, not an ad server.
+- [Ads Measurement Lakehouse](https://github.com/TAM-DS/ads-measurement-lakehouse): Bill advertisers for what aired, through late, duplicate and out-of-order beacons, and prove an erasure on disk. The synthetic outage demo reconciled 7,212 billed impressions to 7,212 that aired. The streaming demo tests recovery after a mid-batch consumer crash and records late arrivals as invoice adjustments. Apache Spark verifies results on the same Iceberg tables. See the [phase-by-phase results](https://github.com/TAM-DS/ads-measurement-lakehouse#readme). Synthetic beacon data. Kafka, the REST catalog, S3 and Spark run in CI; object storage there is an S3 emulator, not AWS S3. One consumer process. Pacing is a signal, not an ad server.
 - [Databricks AI-Ready Lakehouse](https://github.com/TAM-DS/databricks-ai-ready-lakehouse): Turn raw shipment data into traceable Gold data products with explicit quality gates. Synthetic data; one documented managed job. Local interfaces read CSV exports, not a live Databricks connection. Fine-grained access enforcement was not tested.
 - [AI Infrastructure Intelligence](https://github.com/TAM-DS/ai-infra-command-tower-finops): Connect cloud spend, GPU usage and AI cost assumptions to executive decisions. Fully synthetic data. Budget variance is not realized savings; token costs are what-if inputs. No cloud remediation or purchasing actions.
