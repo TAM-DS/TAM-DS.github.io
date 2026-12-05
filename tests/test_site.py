@@ -5,6 +5,17 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 
 class SiteTests(unittest.TestCase):
+    def test_llms_txt_follows_the_format_without_duplicates(self):
+        import re
+        text = (ROOT/'llms.txt').read_text()
+        self.assertTrue(text.startswith('# Tracy Anne Griffin Manning\n\n> '))
+        headings = re.findall(r'^## (.+)$', text, re.M)
+        self.assertEqual(headings[-1], 'Optional')
+        self.assertEqual(len(headings), len(set(headings)))
+        entries = re.findall(r'^- \[[^\]]+\]\((https://github\.com/TAM-DS/[^)#]+)\)', text, re.M)
+        self.assertEqual(len(entries), len(set(entries)), 'a repository is listed twice')
+        self.assertIn('build for the 1%', text)
+
     def test_homepage_uses_canonical_message_and_demo(self):
         html = (ROOT/'index.html').read_text()
         self.assertIn('Understand the workflow.<br><em>Then build the AI.</em>', html)
