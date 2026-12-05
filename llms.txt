@@ -1,58 +1,45 @@
 # Tracy Anne Griffin Manning
 
-> Understand the workflow. Then build the AI. Data and AI solutions engineering, technical sales and advisory professional in Austin, Texas, focused on governed agentic AI, enterprise cloud architecture, and inspectable decision evidence.
+> Understand the workflow. Then build the AI. Data and AI solutions engineering, technical sales and advisory professional in Austin, Texas, focused on governed agentic AI, reliable data foundations, enterprise cloud architecture and inspectable decision evidence. Guiding principle: build for the 1%.
 
-## Identity and professional focus
+She started in trade settlements, where 99% was not good enough, so she learned to build for the 1%. Every system she designs has the same rule: every number has to reconcile. The projects below are public reference implementations with synthetic data; each entry states what it proves and where it stops.
+
+## Profile
 
 - Name: Tracy Anne Griffin Manning; professional short name: Tracy Manning.
-- Current practice: Founder, Apex AI|ML Engineering LLC.
 - Focus: Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance.
-- Data engineering: SQL, Python, DuckDB, Apache Spark (PySpark), Apache Iceberg, Apache Kafka, and Databricks.
-- Cloud and delivery: AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, and CI/CD.
-- AI development: OpenAI APIs and Agents SDK for application development. OpenAI Codex, Claude Code, and Claude Cowork support coding and knowledge workflows.
-- Location: Based in Austin. Open to remote roles, Texas hybrid or in-office opportunities, and regular on-site travel.
+- Current practice: Founder, Apex AI|ML Engineering LLC. Enterprise engagement details remain confidential.
+- Career (from the professional resume): Lehman Brothers, promoted from junior to senior settlement trader within six months with 99% settlement success; MassMutual, three promotions in five years from sales to investment analyst to consultant, working as right hand to the CFO and coordinating 200+ senior contributors; co-founder, Minotaur Consulting. Harvard University alumna.
+- Data engineering: SQL, Python, DuckDB, Apache Spark (PySpark), Apache Iceberg, Apache Kafka and Databricks.
+- Cloud and delivery: AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, Linux and CI/CD.
+- AI development: Claude Code, the Claude Agent SDK and MCP; OpenAI APIs and Agents SDK; OpenAI Codex.
+- Location: Based in Austin, Texas. Open to remote roles, Texas hybrid or in-office opportunities, and regular on-site travel.
 - Email: tmanning@post.harvard.edu.
 
 ## Site pages
 
-- [Perspective](https://tam-ds.github.io/): Professional positioning and selected evidence.
-- [Evidence explorer](https://tam-ds.github.io/evidence.html): Featured projects and supporting systems with explicit evidence limits.
-- [Architecture and governance](https://tam-ds.github.io/approach.html): Decision authority, current evidence, execution controls, recovery, and availability.
+- [Perspective](https://tam-ds.github.io/): Professional positioning, the delivery discipline and selected evidence.
+- [Evidence explorer](https://tam-ds.github.io/evidence.html): Every project by business problem or capability, with explicit evidence limits.
+- [Architecture and governance](https://tam-ds.github.io/approach.html): Decision authority, current evidence, execution controls and recovery.
+- [FirstSync demo](https://tam-ds.github.io/demo.html): Interactive onboarding demo with synthetic orgs and precomputed proposals.
 
-## Selected engineering evidence
+## Featured projects
 
-- [Idempotent Data Engineering with SQL and DuckDB](https://github.com/TAM-DS/idempotent-data-engineering): SQL-only warehouse rebuild, dimensional modeling, analytical marts and snapshot MERGE. Documented rerun limits; a local reference pipeline, not a production-scale reliability claim.
+- [DEALForce](https://github.com/TAM-DS/DEALForce): Ask what could change an investment conclusion, recalculate the economics and require a fresh human review. Limits: All projects and economics are synthetic; research roles are scripted. The keyless static demo retains unauthenticated browser-local review. Optional local governed mode uses separate reviewer keys and server revisions to authorize exact research-document release. No investment or trading authority, enterprise SSO or production deployment is claimed.
+- [Jackline](https://github.com/TAM-DS/jackline): Check scoped authority, policy, review and budgets before an integrated agent tool call executes. Limits: Only integrated calls are governed; this is not an OS sandbox. Model spend bounds require accurate prices and provider-enforced request bounds. The offline demo model and approvals are scripted. Destination idempotency is required for exactly-once business effects; external anchors are needed for tail-truncation detection.
+- [DeadBolt](https://github.com/TAM-DS/deadbolt): Find leaked credentials and risky agent configurations before commit or build, with remediation kept under human control. Published v0.1.0 GitHub Marketplace Action with SARIF output and sixty automated tests. Limits: Rule coverage is finite. Authority scores are estimates; effective access is unknown. Approver labels are not authenticated identity, and a local hash chain needs an independently retained head to detect full rewriting. Optional local-model HTTP behavior is tested with a synthetic server; actual model inference remains unverified.
+- [Penumbra](https://github.com/TAM-DS/penumbra): Investigate connected threats while keeping the defending agent within explicit authority boundaries. Limits: Synthetic reference implementation, not a production security service. OSINT and containment are simulated. The demo server has no authentication; UI-selected approver identities are not SSO-bound. Rule-based injection detection is incomplete. Claude tests use a fake client, not live-model validation.
+- [FirstSync](https://github.com/TAM-DS/firstsync): Bring customer data into a B2B product through reviewed mappings, dry-runs and controlled migration. The repository also carries its Claude Code governance: CLAUDE.md rules, allow/ask/deny permissions, hooks that block writes and held-out evaluation data, and a test that enforces the read-only tool allowlist. Limits: No customers. Hosted demo uses synthetic orgs and precomputed model proposals; downstream engines run server-side. Salesforce REST validation is mocked, not a live-org proof.
+- [SignalDesk](https://github.com/TAM-DS/signaldesk-acquisition-intelligence): Turn OpenAI-powered company research into evidence-linked, human-reviewed decisions with bounded Salesforce access. Limits: Local single-user reference application without authentication. Salesforce proof is a limited developer-operated run on synthetic Leads; automated provider tests are mocked. Citation provenance does not prove claim accuracy. Delivery is simulated; no autonomous CRM writes, production deployment or measured customer ROI.
+- [Agent Foundry](https://github.com/TAM-DS/agent-foundry): An agent can become more capable without quietly becoming more powerful. The documented live AWS DEV workflow passed 399 tests and verified artifacts through S3 read-back. Limits: AWS DEV proof, not a customer-production system. TEST and PROD identities remain permissionless; approver authentication is external to v1.
+- [Ads Measurement Lakehouse](https://github.com/TAM-DS/ads-measurement-lakehouse): Bill advertisers for what aired, through late, duplicate and out-of-order beacons, and prove an erasure on disk. The synthetic outage demo reconciled 7,212 billed impressions to 7,212 that aired. The streaming demo recovers from a mid-batch consumer crash and books late arrivals as invoice adjustments. Apache Spark verifies results on the same Iceberg tables. Limits: Synthetic beacon data. Kafka, the REST catalog, S3 and Spark run in CI; object storage there is an S3 emulator, not AWS S3. One consumer process. Pacing is a signal, not an ad server.
+- [Databricks AI-Ready Lakehouse](https://github.com/TAM-DS/databricks-ai-ready-lakehouse): Turn raw shipment data into traceable Gold data products with explicit quality gates. Limits: Synthetic data; one documented managed job. Local interfaces read CSV exports, not a live Databricks connection. Fine-grained access enforcement was not tested.
+- [AI Infrastructure Intelligence](https://github.com/TAM-DS/ai-infra-command-tower-finops): Connect cloud spend, GPU usage and AI cost assumptions to executive decisions. Limits: Fully synthetic data. Budget variance is not realized savings; token costs are what-if inputs. No cloud remediation or purchasing actions.
 
-- [DeadBolt](https://github.com/TAM-DS/deadbolt): Published v0.1.0 GitHub Marketplace Action and offline Mac/Linux CLI for secret and agent-config scanning. Includes SARIF output, content-hashed proposals and a human decision ledger; never uses discovered credentials or executes remediation. Sixty automated tests and a 30-finding synthetic demo. Authority is estimated, effective access unknown, and full ledger-rewrite detection requires a separately trusted head.
-- [DeadBolt Marketplace Action](https://github.com/marketplace/actions/deadbolt-secret-agent-authority-scan): Add the scanner to a GitHub Actions workflow.
+## Architecting with Claude
 
-- [Agent Foundry](https://github.com/TAM-DS/agent-foundry): AWS DEV governance proof, not a customer-production system, separating capability, identity, deployment, runtime grants, and tool authority. The documented live AWS DEV workflow passed 399 tests and verified artifacts through S3 read-back. TEST and PROD identities remain permissionless. Approver authentication is external to v1.
-- [AWS DEV proof](https://github.com/TAM-DS/agent-foundry/actions/runs/35525913401): Recorded workflow evidence for Agent Foundry; this is a historical verification record, not a claim about current hosted infrastructure.
-- [Monster Heavy](https://github.com/TAM-DS/monster-heavy): PostgreSQL-backed governed paper-execution reference with current-policy checks, fresh evidence, concurrency, worker-death recovery, replay, and compensation. No broker integration or real-money path. Production identity is outside v1 scope.
-- [Monster Desk](https://github.com/TAM-DS/monster-desk): Standalone Streamlit paper console demonstrating Research, Risk, Execution, and Surveillance roles. Ticket binding, mutation rejection, halt, and duplicate safeguards are session-scoped. It does not call Monster Heavy's runtime; its roles are not authenticated production accounts.
-- [AEGIS Evidence](https://github.com/TAM-DS/aegis-evidence): Reproducible assurance workpaper with indicative NIST AI RMF, ISO 42001, and EU AI Act reference mappings; human acceptance, open control gaps, deterministic ZIP, decision-state digest, and complete-archive SHA-256. This is not certification or a legal compliance determination.
-- [BALLAST](https://github.com/TAM-DS/ballast): Gradio control tower for synthetic energy and semiconductor supply-chain scenario prototype using deterministic scoring and a disruptive-action approval gate. Results are simulated; no bookings or contracts change. Approval is a demonstration Boolean, not independently verified identity.
-- [AI-Ready Data Platform](https://github.com/TAM-DS/ai-ready-data-platform): Governed business claims and bounded parallel specialists using the OpenAI Agents SDK, scoped synthetic warehouse facts, deterministic reconciliation, and replayable decisions. Thirty-five tests passed. One clean live M5 run used three concurrent specialists and returned READY_FOR_REVIEW; local saved-artifact replay reported four accepted claims and no blocked claims or conflicts. The committed live record is user-provided terminal evidence; the complete live artifact remains on the workstation. No spending authority, production reliability, or live-model speedup is claimed.
-
-
-## Gradio dashboards
-
-- [BALLAST](https://github.com/TAM-DS/ballast#see-the-two-scenarios): Gradio control tower for synthetic energy routes and Taiwan semiconductor dependencies, explainable risk drivers, what-if scenarios, and approval-gated mitigation simulations. No production booking changes.
-- [AEGIS Analyst](https://github.com/TAM-DS/aegis-analyst): Gradio cybersecurity console with seeded alerts, ATT&CK mappings, and approval-gated simulated containment. No real EDR, identity-provider, or network changes. AEGIS Evidence is its Streamlit assurance companion.
-- [Gradio adoption milestone](https://huggingface.co/blog/gradio-1m): The team reported over one million monthly developers in April 2025; this is a dated publication. The homepage three-line interface example assumes an existing analyze_risk function and does not implement either dashboard.
-
-## Streamlit trading dashboards and implementation limits
-
-- [Capital Markets Research Desk](https://github.com/TAM-DS/capital-markets-research-desk#application-screenshots): Connect bounded CrewAI research to historical evidence and a fixed-rule chronological holdout. 45 tests; screenshots of the Massive-backed dashboard and CrewAI review. Historical daily prices; price returns exclude dividends. Energy equities and ETFs are proxies, not ERCOT power or Henry Hub spot feeds. Structured checks do not establish narrative correctness or investment suitability. No broker or real-money execution. Evaluation omits financing, market impact, and point-in-time universe construction.
-- [Investment Gems](https://github.com/TAM-DS/energy-equity-investment-gems#application-screenshots): Apply explicit momentum, volatility, and liquidity hurdles before asking CrewAI to challenge the evidence. 43 tests; screenshots of screening rules and bounded CrewAI review. Historical daily prices; price returns exclude dividends. Energy equities and ETFs are proxies, not ERCOT power or Henry Hub spot feeds. Structured checks do not establish narrative correctness or investment suitability. No broker or real-money execution. REVIEW is a research status, not a buy recommendation.
-- [Paper Trading Floor](https://github.com/TAM-DS/paper-trading-floor#application-screenshots): Separate AI research from local human confirmation, independent account checks, and persistent simulated fills. 57 tests; screenshots show simulated cash and positions retained across restarts. Historical daily prices; price returns exclude dividends. Energy equities and ETFs are proxies, not ERCOT power or Henry Hub spot feeds. Structured checks do not establish narrative correctness or investment suitability. No broker or real-money execution. Reviewer labels are not authenticated identity. The local ledger is not immutable enterprise audit storage. Separate stdio MCP examples remain synthetic legacy fixtures.
-- Automated tests mock model kickoff; user-recorded screenshots separately show Massive data and CrewAI reviews. Market modes explicitly identify Massive, exact-request cache, or demo. Structured values and rankings are checked using exact short-reference-to-hash mappings. Failed reviews remain withheld after a bounded correction attempt. Narrative meaning requires human review; agents have no order tools. Original static HTML and stdio MCP fixtures remain documented as legacy examples.
-
-## FinOps interpretation
-
-Public FinOps figures are synthetic modeled opportunities, not delivered client savings. Employment savings claims on the resume are separate professional-history claims and are not verified by those repositories.
-- [Assumptions](https://github.com/TAM-DS/infra-deal-room-finops/blob/main/docs/ASSUMPTIONS.md)
-- [Metric lineage](https://github.com/TAM-DS/infra-deal-room-finops/blob/main/docs/METRIC_LINEAGE.md)
+- [Claude architecture evidence](https://github.com/TAM-DS/TAM-DS/blob/main/CLAUDE_ARCHITECTURE.md): Maps her repositories to five areas of Claude solution architecture: agentic architecture, tool and MCP design, Claude Code configuration, prompt engineering and structured output, and context management and reliability, with honest limits.
+- [FirstSync CLAUDE.md](https://github.com/TAM-DS/firstsync/blob/main/CLAUDE.md): Project rules that keep the model proposing and people deciding, with hooks that enforce them.
 
 ## Architecture principles
 
@@ -60,18 +47,12 @@ Public FinOps figures are synthetic modeled opportunities, not delivered client 
 - Approval must bind to exact terms and artifacts.
 - Evidence precedes state. An attempt is not a verified outcome.
 - Preserve failed attempts and decision history. Compensation is a new governed action.
-- Connect the pain point, architecture decision, trade-off, failure risk, control, evidence, and business consequence.
+- Every number has to reconcile to its source.
 
-## External corpus recognition
+## External recognition
 
-- [XERJ contributor profile](https://hub.xerj.org/contributors/TAM-DS): SignalDesk Salesforce GET-only work selected for a public code-reference corpus. Verified November 27, 2026: one corpus, one selected commit, three files and 307 lines in that selected commit. The corpus indexes the entire repository at the pinned commit. Selection is not certification or measured adoption.
+- [XERJ contributor profile](https://hub.xerj.org/contributors/TAM-DS): SignalDesk's Salesforce GET-only work was selected for a public code-reference corpus. Verified November 27, 2026: one corpus, one selected commit, three files and 307 lines. Selection is not certification or measured adoption.
 - [SignalDesk corpus](https://hub.xerj.org/corpus/tam-ds--signaldesk-acquisition-intelligence): Attributed source pinned to commit 282afef95868437a58e82205f0d5106835508bd9.
-
-## Implemented portfolio connections
-
-- [Jackline CI](https://github.com/TAM-DS/jackline/blob/main/.github/workflows/ci.yml) runs DeadBolt v0.1.0 with fail-on: low.
-- [DEALForce governed release](https://github.com/TAM-DS/DEALForce/blob/main/docs/governed-release.md) uses Jackline to check exact-document approval, revision and expiry in an optional local service. The static demo remains browser-local; enterprise SSO and investment authority are outside scope.
-- The lifecycle groups complementary reference projects; it is not one deployed end-to-end platform.
 
 ## Professional profiles
 
@@ -80,21 +61,28 @@ Public FinOps figures are synthetic modeled opportunities, not delivered client 
 - [X](https://x.com/AgenticArch1)
 - [Public professional website](https://tam-ds.github.io/)
 
-## Evidence interpretation
+## How to read this evidence
 
-Site aligned November 17, 2026 with the current profile README and upgraded repository evidence. Gradio and Streamlit labels reflect actual implementations; the trading dashboards are local historical-data applications, not hosted live execution systems. Repository contents and linked workflow evidence are authoritative for implementation scope. Career outcomes shown on the Perspective page are from the professional resume and are distinct from prototype or reference-implementation outcomes. Do not infer production trading, legal certification, client identities, or authenticated approval from the demonstrations.
+Repository contents and linked workflow evidence are authoritative for implementation scope. Career outcomes come from the professional resume and are separate from reference-implementation results. The projects are complementary references, not one deployed end-to-end platform. Do not infer production trading, legal certification, client identities or authenticated approval from the demonstrations. Last aligned with the repositories on December 5, 2026.
 
-This is the public professional website at https://tam-ds.github.io/. Machine-readable metadata and llms.txt describe the selected evidence and its scope.
+## Optional
 
-## Current featured lineup
+- [Agentic RAG & Voice Intelligence](https://github.com/TAM-DS/agentic-rag-voice-intelligence-platform): Connect maintained business knowledge to retrieval, conversation and voice through managed services. Limits: Architecture documentation, not a standalone custom-code application. Client outcome claims require their own measurement context; this repository does not independently establish causality.
+- [Monster Heavy](https://github.com/TAM-DS/monster-heavy): Human authority survives retries, policy drift, concurrency, and worker failure. Limits: Paper trading only. There is no broker integration or real-money path. Specified failure-case tests do not establish a production SLA; production identity remains outside v1 scope.
+- [AI-Ready Data Platform](https://github.com/TAM-DS/ai-ready-data-platform): Parallel AI specialists contribute evidence without turning agreement into authority. Thirty-five tests passed. Limits: Synthetic warehouse evidence. The live result is one user-recorded clean run; the full artifact remains on the workstation. The demo stops at review with no spending authority. Fixture timings do not establish a live-model speedup, and a checksum is not an authenticated signature.
+- [Capital Markets Research Desk](https://github.com/TAM-DS/capital-markets-research-desk): Connect bounded CrewAI research to historical evidence and a fixed-rule chronological holdout. Limits: Historical daily prices; price returns exclude dividends. Energy equities and ETFs are proxies, not ERCOT power or Henry Hub spot feeds. Structured checks do not establish narrative correctness or investment suitability. No broker or real-money execution. Evaluation omits financing, market impact, and point-in-time universe construction.
+- [Investment Gems](https://github.com/TAM-DS/energy-equity-investment-gems): Apply explicit momentum, volatility, and liquidity hurdles before asking CrewAI to challenge the evidence. Limits: Historical daily prices; price returns exclude dividends. Energy equities and ETFs are proxies, not ERCOT power or Henry Hub spot feeds. Structured checks do not establish narrative correctness or investment suitability. No broker or real-money execution. REVIEW is a research status, not a buy recommendation.
+- [Paper Trading Floor](https://github.com/TAM-DS/paper-trading-floor): Separate AI research from local human confirmation, independent account checks, and persistent simulated fills. Limits: Historical daily prices; price returns exclude dividends. Energy equities and ETFs are proxies, not ERCOT power or Henry Hub spot feeds. Structured checks do not establish narrative correctness or investment suitability. No broker or real-money execution. Reviewer labels are not authenticated identity. The local ledger is not immutable enterprise audit storage. Separate stdio MCP examples remain synthetic legacy fixtures.
+- [BALLAST](https://github.com/TAM-DS/ballast): Compare energy and semiconductor supply-chain risks while keeping operational decisions with people. Limits: No production bookings or contracts change. Approval is a demo Boolean, not identity-verified authorization; tenant-scoped retrieval is not production tenant-security isolation.
+- [AEGIS Evidence](https://github.com/TAM-DS/aegis-evidence): Governance claims become evidence you can inspect, challenge, and replay. Limits: A demonstration workpaper, not an audit certification or a determination of legal compliance. Declared capabilities are not independently verified enterprise controls.
+- [GuardRails-MCP](https://github.com/TAM-DS/guardrails-mcp): Compare prompt changes against labeled cases and retain release-review evidence. Limits: Six fictional cases; local records are editable. Registry listing is not security certification. No deployment authority or automated email.
+- [Idempotent Data Engineering with SQL and DuckDB](https://github.com/TAM-DS/idempotent-data-engineering): SQL-only warehouse rebuild, dimensional modeling, analytical marts and snapshot MERGE. A local reference pipeline, not a production-scale reliability claim.
+- [Monster Desk](https://github.com/TAM-DS/monster-desk): Streamlit paper console for Research, Risk, Execution and Surveillance roles. Safeguards are session-scoped; it does not call Monster Heavy's runtime.
+- [AEGIS Analyst](https://github.com/TAM-DS/aegis-analyst): Gradio cybersecurity console with seeded alerts, ATT&CK mappings and approval-gated simulated containment. No real EDR, identity-provider or network changes.
+- [DeadBolt Marketplace Action](https://github.com/marketplace/actions/deadbolt-secret-agent-authority-scan): Add the scanner to a GitHub Actions workflow.
+- [Agent Foundry AWS DEV run](https://github.com/TAM-DS/agent-foundry/actions/runs/35525913401): Historical verification record, not a claim about current hosted infrastructure.
+- [Jackline CI](https://github.com/TAM-DS/jackline/blob/main/.github/workflows/ci.yml): Runs DeadBolt v0.1.0 with fail-on: low.
+- [DEALForce governed release](https://github.com/TAM-DS/DEALForce/blob/main/docs/governed-release.md): Uses Jackline to check exact-document approval, revision and expiry in an optional local service.
+- [FinOps assumptions](https://github.com/TAM-DS/infra-deal-room-finops/blob/main/docs/ASSUMPTIONS.md) and [metric lineage](https://github.com/TAM-DS/infra-deal-room-finops/blob/main/docs/METRIC_LINEAGE.md): Public FinOps figures are synthetic modeled opportunities, not delivered client savings.
+- Trading dashboards (Research Desk, Investment Gems, Paper Trading Floor) are local historical-data applications. Automated tests mock model kickoff; user-recorded screenshots show live data and CrewAI reviews. Agents have no order tools and there is no broker or real-money execution.
 
-- [DEALForce](https://github.com/TAM-DS/DEALForce): Ask what could change an investment conclusion, recalculate the economics and require a fresh human review. All projects and economics are synthetic; research roles are scripted. The keyless static demo retains unauthenticated browser-local review. Optional local governed mode uses separate reviewer keys and server revisions to authorize exact research-document release. No investment or trading authority, enterprise SSO or production deployment is claimed.
-- [Jackline](https://github.com/TAM-DS/jackline): Check scoped authority, policy, review and budgets before an integrated agent tool call executes. Only integrated calls are governed; this is not an OS sandbox. Model spend bounds require accurate prices and provider-enforced request bounds. The offline demo model and approvals are scripted. Destination idempotency is required for exactly-once business effects; external anchors are needed for tail-truncation detection.
-- [DeadBolt](https://github.com/TAM-DS/deadbolt): Find leaked credentials and risky agent configurations before commit or build, with remediation kept under human control. Rule coverage is finite. Authority scores are estimates; effective access is unknown. Approver labels are not authenticated identity, and a local hash chain needs an independently retained head to detect full rewriting. Optional local-model HTTP behavior is tested with a synthetic server; actual model inference remains unverified.
-- [Penumbra](https://github.com/TAM-DS/penumbra): Investigate connected threats while keeping the defending agent within explicit authority boundaries. Synthetic reference implementation, not a production security service. OSINT and containment are simulated. The demo server has no authentication; UI-selected approver identities are not SSO-bound. Rule-based injection detection is incomplete. Claude tests use a fake client, not live-model validation.
-- [FirstSync](https://github.com/TAM-DS/firstsync): Bring customer data into a B2B product through reviewed mappings, dry-runs and controlled migration. No customers. Hosted demo uses synthetic orgs and precomputed model proposals; downstream engines run server-side. Salesforce REST validation is mocked, not a live-org proof.
-- [SignalDesk](https://github.com/TAM-DS/signaldesk-acquisition-intelligence): Turn OpenAI-powered company research into evidence-linked, human-reviewed decisions with bounded Salesforce access. Local single-user reference application without authentication. Salesforce proof is a limited developer-operated run on synthetic Leads; automated provider tests are mocked. Citation provenance does not prove claim accuracy. Delivery is simulated; no autonomous CRM writes, production deployment or measured customer ROI.
-- [Agent Foundry](https://github.com/TAM-DS/agent-foundry): An agent can become more capable without quietly becoming more powerful. AWS DEV proof, not a customer-production system. TEST and PROD identities remain permissionless; approver authentication is external to v1.
-- [Ads Measurement Lakehouse](https://github.com/TAM-DS/ads-measurement-lakehouse): Bill advertisers for what aired, through late, duplicate and out-of-order beacons, and prove an erasure on disk. The synthetic outage demo reconciled 7,212 billed impressions to 7,212 that aired. The streaming demo tests recovery after a mid-batch consumer crash and records late arrivals as invoice adjustments. Apache Spark verifies results on the same Iceberg tables. See the [phase-by-phase results](https://github.com/TAM-DS/ads-measurement-lakehouse#readme). Synthetic beacon data. Kafka, the REST catalog, S3 and Spark run in CI; object storage there is an S3 emulator, not AWS S3. One consumer process. Pacing is a signal, not an ad server.
-- [Databricks AI-Ready Lakehouse](https://github.com/TAM-DS/databricks-ai-ready-lakehouse): Turn raw shipment data into traceable Gold data products with explicit quality gates. Synthetic data; one documented managed job. Local interfaces read CSV exports, not a live Databricks connection. Fine-grained access enforcement was not tested.
-- [AI Infrastructure Intelligence](https://github.com/TAM-DS/ai-infra-command-tower-finops): Connect cloud spend, GPU usage and AI cost assumptions to executive decisions. Fully synthetic data. Budget variance is not realized savings; token costs are what-if inputs. No cloud remediation or purchasing actions.
