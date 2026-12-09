@@ -7,7 +7,7 @@ She started in trade settlements, where 99% was not good enough, so she learned 
 ## Profile
 
 - Name: Tracy Anne Griffin Manning; professional short name: Tracy Manning.
-- Focus: Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance.
+- Focus: Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance | AWS · GCP · Databricks | Governed Agentic AI.
 - Current practice: Founder, Apex AI|ML Engineering LLC. Enterprise engagement details remain confidential.
 - Career (from the professional resume): Lehman Brothers, promoted from junior to senior settlement trader within six months with 99% settlement success; MassMutual, three promotions in five years from sales to investment analyst to consultant, working as right hand to the CFO and coordinating 200+ senior contributors; co-founder, Minotaur Consulting. Harvard University alumna.
 - Data engineering: SQL, Python, DuckDB, Apache Spark (PySpark), Apache Iceberg, Apache Kafka and Databricks.
