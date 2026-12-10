@@ -1,58 +1,152 @@
 window.PROJECTS = [
   {
-    "id": "dealforce",
-    "name": "DEALForce",
-    "sector": "Capital markets & Texas energy",
-    "category": "Evidence-linked ERCOT research",
-    "status": "Research demo + governed local release",
-    "summary": "Ask what could change an investment conclusion, recalculate the economics and require a fresh human review.",
-    "proof": "Nine JavaScript model tests and 17 Python integration tests; recorded expired-approval denial and revision-bound release.",
-    "scope": "Synthetic project economics · scripted roles",
-    "repo": "https://github.com/TAM-DS/DEALForce",
-    "evidence": "https://github.com/TAM-DS/DEALForce/blob/main/docs/visual-walkthrough.md",
-    "evidenceLabel": "Explore the visual walkthrough",
+    "id": "ads-measurement-lakehouse",
+    "name": "Ads Measurement Lakehouse",
+    "sector": "Data engineering · ad-supported streaming",
+    "category": "Kafka to Apache Iceberg",
+    "status": "Runs with pip · CI on Kafka, S3 and Spark",
+    "summary": "Bill advertisers for what aired, through late, duplicate and out-of-order beacons, and prove an erasure on disk.",
+    "proof": "7,212 impressions billed, 7,212 aired, through a simulated connected-TV outage and a consumer killed mid-batch.",
+    "scope": "Synthetic beacons · every claim checked in CI",
+    "repo": "https://github.com/TAM-DS/ads-measurement-lakehouse",
+    "evidence": "https://github.com/TAM-DS/ads-measurement-lakehouse#readme",
+    "evidenceLabel": "Read the phase-by-phase results",
+    "problems": [
+      "auditability",
+      "resilience",
+      "operations"
+    ],
+    "capabilities": [
+      "reliability",
+      "governance",
+      "cloud"
+    ],
+    "stack": "Python · PyIceberg · DuckDB · Apache Iceberg · Kafka (Redpanda) · Avro schema registry · Iceberg REST catalog · S3 · Spark 3.5",
+    "brief": [
+      [
+        "Pain point",
+        "Connected TVs send beacons late, twice and out of order. Bill by arrival time and invoices go wrong; delete a viewer and the rows stay in old files."
+      ],
+      [
+        "Architecture decision",
+        "Partition by when the ad aired, publish through write-audit-publish branches, store Kafka offsets in Iceberg after the data, and close each day's invoice on the event-time watermark."
+      ],
+      [
+        "Trade-off",
+        "A Python pipeline anyone can run without a JVM, with Spark brought in on the same tables for merge-on-read deletes and native maintenance."
+      ],
+      [
+        "Failure / risk",
+        "A bad batch reaching billing; a crash double-counting; a late beacon editing a sent invoice; an erasure that only hides rows."
+      ],
+      [
+        "Control",
+        "SQL audits on a branch before publish; idempotent loads; immutable invoices with adjustments for late data; erasure proven by reading every Parquet file and manifest on disk."
+      ],
+      [
+        "Evidence",
+        "A corrupted batch never reached main. After a mid-batch crash, every beacon landed once and invoices matched what aired, with the same numbers against real Kafka. A merge-on-read delete left a viewer in 9 data files until Spark's maintenance removed every trace."
+      ],
+      [
+        "Business consequence",
+        "Billing an advertiser can trust, and a privacy erasure a regulator can be shown, built on the open table format that began at Netflix."
+      ]
+    ],
+    "limit": "Synthetic beacon data. Kafka, the REST catalog, S3 and Spark run in CI; object storage there is an S3 emulator, not AWS S3. One consumer process. Pacing is a signal, not an ad server."
+  },
+  {
+    "id": "bingebook",
+    "name": "BingeBook",
+    "sector": "Ad yield · live events",
+    "category": "Internal prediction market",
+    "status": "Live dashboard · CI on Python 3.11–3.13",
+    "summary": "Pool what sales, ad ops, marketing and a forecast agent know about tonight's audience, and flag a CPM-floor review before the last ad breaks sell too cheaply.",
+    "proof": "300 of 300 settlements reconciled to the share; a 70% alert threshold kept 94% precision with a 12-minute median warning.",
+    "scope": "Synthetic events · play money · every number reproducible from a seed",
+    "repo": "https://github.com/TAM-DS/bingebook",
+    "evidence": "https://tam-ds.github.io/bingebook/",
+    "evidenceLabel": "Open the live dashboard",
     "problems": [
       "auditability",
       "operations",
-      "delivery"
+      "authority"
     ],
     "capabilities": [
       "decisions",
       "governance",
-      "experience"
+      "reliability"
     ],
-    "stack": "JavaScript · deterministic NPV / IRR · SHA-256 evidence records · static web UI · optional Python service · Jackline · Ed25519 reviewer signatures",
+    "stack": "Python · LMSR market maker · DuckDB · Kafka (Redpanda) · hash-chained ledger · GitHub Actions",
     "brief": [
       [
         "Pain point",
-        "A polished investment narrative can hide which assumptions drive the conclusion and which evidence is still missing."
+        "A live event can draw a bigger audience than forecast, and the remaining ad breaks sell at yesterday's price."
       ],
       [
         "Architecture decision",
-        "Separate deterministic economics and evidence context from release authority. The optional local service freezes the brief and binds a reviewer signature to its exact hash and server revision."
-      ],
-      [
-        "Trade-off",
-        "Keep a keyless static demo for exploration; optional governed release needs a local Python service and separate reviewer keys. Live research agents, source ingestion and enterprise identity remain outside scope."
-      ],
-      [
-        "Failure / risk",
-        "A changed scenario can make an earlier sign-off stale; a source about market design can be mistaken for proof of project revenue."
+        "An LMSR market maker always quotes a price, so a thin internal market still works; the price becomes the forecast."
       ],
       [
         "Control",
-        "Verify evidence-record hashes, expose claim limits and require a fresh signed decision after revision changes. Jackline checks current authority and approval expiry before the release tool executes."
+        "Alerts are recommendations that stay pending until a named reviewer approves. Every trade, alert, approval and settlement lands in a hash-chained ledger."
       ],
       [
         "Evidence",
-        "Bluebonnet changes from $6.83m NPV / 12.3% IRR to −$5.14m / 8.5% under 35% realization and a 12-month delay. Nine model tests and 17 Python integration tests cover the modes. Recorded screenshots show an expired approval denied and revision 2 released while revision 1 is stale."
+        "300 of 300 settlements reconciled and every ledger verified. Pooling beat the average participant by 13%. Replaying every price path showed 80% was too cautious and 70% kept 94% precision."
       ],
       [
         "Business consequence",
-        "Let a reviewer see why the thesis changes and which commercial evidence is required before advancing diligence."
+        "Pricing decisions backed by measured forecasts, with the threshold set by outcomes rather than intuition."
       ]
     ],
-    "limit": "All projects and economics are synthetic; research roles are scripted. The keyless static demo retains unauthenticated browser-local review. Optional local governed mode uses separate reviewer keys and server revisions to authorize exact research-document release. No investment or trading authority, enterprise SSO or production deployment is claimed."
+    "limit": "Synthetic viewership and simulated participants. Play money only, simulated approval, no production storage or authentication."
+  },
+  {
+    "id": "firstsync",
+    "name": "FirstSync",
+    "sector": "Enterprise onboarding",
+    "category": "Enterprise onboarding",
+    "status": "Hosted reference demo",
+    "summary": "Bring customer data into a B2B product through reviewed mappings, dry-runs and controlled migration.",
+    "proof": "Baseline and model evaluations; hash-bound approvals; idempotent migration and sync.",
+    "scope": "Hosted reference demo",
+    "repo": "https://github.com/TAM-DS/firstsync",
+    "evidence": "https://firstsync-demo.fly.dev",
+    "evidenceLabel": "Inspect the evidence",
+    "problems": [
+      "delivery",
+      "authority",
+      "resilience"
+    ],
+    "capabilities": [
+      "experience",
+      "governance",
+      "reliability"
+    ],
+    "stack": "Python · Claude · MCP · FastAPI · SQLite · Fly.io",
+    "brief": [
+      [
+        "Pain point",
+        "Enterprise onboarding stalls on data mapping, access gaps and approval coordination."
+      ],
+      [
+        "Architecture decision",
+        "Let Claude inspect and propose; use deterministic validation and human approval before migration."
+      ],
+      [
+        "Control",
+        "Bind approval to proposal hashes. Repeated migrations upsert rather than duplicate records."
+      ],
+      [
+        "Evidence",
+        "Committed model evaluations compare against a name-matching baseline. The portal exposes the review-to-migration flow."
+      ],
+      [
+        "Business consequence",
+        "Make onboarding blockers visible before data moves."
+      ]
+    ],
+    "limit": "No customers. Hosted demo uses synthetic orgs and precomputed model proposals; downstream engines run server-side. Salesforce REST validation is mocked, not a live-org proof."
   },
   {
     "id": "jackline",
@@ -163,6 +257,61 @@ window.PROJECTS = [
     "limit": "Rule coverage is finite. Authority scores are estimates; effective access is unknown. Approver labels are not authenticated identity, and a local hash chain needs an independently retained head to detect full rewriting. Optional local-model HTTP behavior is tested with a synthetic server; actual model inference remains unverified."
   },
   {
+    "id": "dealforce",
+    "name": "DEALForce",
+    "sector": "Capital markets & Texas energy",
+    "category": "Evidence-linked ERCOT research",
+    "status": "Research demo + governed local release",
+    "summary": "Ask what could change an investment conclusion, recalculate the economics and require a fresh human review.",
+    "proof": "Nine JavaScript model tests and 17 Python integration tests; recorded expired-approval denial and revision-bound release.",
+    "scope": "Synthetic project economics · scripted roles",
+    "repo": "https://github.com/TAM-DS/DEALForce",
+    "evidence": "https://github.com/TAM-DS/DEALForce/blob/main/docs/visual-walkthrough.md",
+    "evidenceLabel": "Explore the visual walkthrough",
+    "problems": [
+      "auditability",
+      "operations",
+      "delivery"
+    ],
+    "capabilities": [
+      "decisions",
+      "governance",
+      "experience"
+    ],
+    "stack": "JavaScript · deterministic NPV / IRR · SHA-256 evidence records · static web UI · optional Python service · Jackline · Ed25519 reviewer signatures",
+    "brief": [
+      [
+        "Pain point",
+        "A polished investment narrative can hide which assumptions drive the conclusion and which evidence is still missing."
+      ],
+      [
+        "Architecture decision",
+        "Separate deterministic economics and evidence context from release authority. The optional local service freezes the brief and binds a reviewer signature to its exact hash and server revision."
+      ],
+      [
+        "Trade-off",
+        "Keep a keyless static demo for exploration; optional governed release needs a local Python service and separate reviewer keys. Live research agents, source ingestion and enterprise identity remain outside scope."
+      ],
+      [
+        "Failure / risk",
+        "A changed scenario can make an earlier sign-off stale; a source about market design can be mistaken for proof of project revenue."
+      ],
+      [
+        "Control",
+        "Verify evidence-record hashes, expose claim limits and require a fresh signed decision after revision changes. Jackline checks current authority and approval expiry before the release tool executes."
+      ],
+      [
+        "Evidence",
+        "Bluebonnet changes from $6.83m NPV / 12.3% IRR to −$5.14m / 8.5% under 35% realization and a 12-month delay. Nine model tests and 17 Python integration tests cover the modes. Recorded screenshots show an expired approval denied and revision 2 released while revision 1 is stale."
+      ],
+      [
+        "Business consequence",
+        "Let a reviewer see why the thesis changes and which commercial evidence is required before advancing diligence."
+      ]
+    ],
+    "limit": "All projects and economics are synthetic; research roles are scripted. The keyless static demo retains unauthenticated browser-local review. Optional local governed mode uses separate reviewer keys and server revisions to authorize exact research-document release. No investment or trading authority, enterprise SSO or production deployment is claimed."
+  },
+  {
     "id": "penumbra",
     "name": "Penumbra",
     "sector": "AI security & counterintelligence",
@@ -212,53 +361,6 @@ window.PROJECTS = [
       ]
     ],
     "limit": "Synthetic reference implementation, not a production security service. OSINT and containment are simulated. The demo server has no authentication; UI-selected approver identities are not SSO-bound. Rule-based injection detection is incomplete. Claude tests use a fake client, not live-model validation."
-  },
-  {
-    "id": "firstsync",
-    "name": "FirstSync",
-    "sector": "Enterprise onboarding",
-    "category": "Enterprise onboarding",
-    "status": "Hosted reference demo",
-    "summary": "Bring customer data into a B2B product through reviewed mappings, dry-runs and controlled migration.",
-    "proof": "Baseline and model evaluations; hash-bound approvals; idempotent migration and sync.",
-    "scope": "Hosted reference demo",
-    "repo": "https://github.com/TAM-DS/firstsync",
-    "evidence": "https://firstsync-demo.fly.dev",
-    "evidenceLabel": "Inspect the evidence",
-    "problems": [
-      "delivery",
-      "authority",
-      "resilience"
-    ],
-    "capabilities": [
-      "experience",
-      "governance",
-      "reliability"
-    ],
-    "stack": "Python · Claude · MCP · FastAPI · SQLite · Fly.io",
-    "brief": [
-      [
-        "Pain point",
-        "Enterprise onboarding stalls on data mapping, access gaps and approval coordination."
-      ],
-      [
-        "Architecture decision",
-        "Let Claude inspect and propose; use deterministic validation and human approval before migration."
-      ],
-      [
-        "Control",
-        "Bind approval to proposal hashes. Repeated migrations upsert rather than duplicate records."
-      ],
-      [
-        "Evidence",
-        "Committed model evaluations compare against a name-matching baseline. The portal exposes the review-to-migration flow."
-      ],
-      [
-        "Business consequence",
-        "Make onboarding blockers visible before data moves."
-      ]
-    ],
-    "limit": "No customers. Hosted demo uses synthetic orgs and precomputed model proposals; downstream engines run server-side. Salesforce REST validation is mocked, not a live-org proof."
   },
   {
     "id": "signaldesk-acquisition-intelligence",
@@ -359,61 +461,6 @@ window.PROJECTS = [
       ]
     ],
     "limit": "AWS DEV proof, not a customer-production system. TEST and PROD identities remain permissionless; approver authentication is external to v1."
-  },
-  {
-    "id": "ads-measurement-lakehouse",
-    "name": "Ads Measurement Lakehouse",
-    "sector": "Data engineering · ad-supported streaming",
-    "category": "Kafka to Apache Iceberg",
-    "status": "Runs with pip · CI on Kafka, S3 and Spark",
-    "summary": "Bill advertisers for what aired, through late, duplicate and out-of-order beacons, and prove an erasure on disk.",
-    "proof": "7,212 impressions billed, 7,212 aired, through a simulated connected-TV outage and a consumer killed mid-batch.",
-    "scope": "Synthetic beacons · every claim checked in CI",
-    "repo": "https://github.com/TAM-DS/ads-measurement-lakehouse",
-    "evidence": "https://github.com/TAM-DS/ads-measurement-lakehouse#readme",
-    "evidenceLabel": "Read the phase-by-phase results",
-    "problems": [
-      "auditability",
-      "resilience",
-      "operations"
-    ],
-    "capabilities": [
-      "reliability",
-      "governance",
-      "cloud"
-    ],
-    "stack": "Python · PyIceberg · DuckDB · Apache Iceberg · Kafka (Redpanda) · Avro schema registry · Iceberg REST catalog · S3 · Spark 3.5",
-    "brief": [
-      [
-        "Pain point",
-        "Connected TVs send beacons late, twice and out of order. Bill by arrival time and invoices go wrong; delete a viewer and the rows stay in old files."
-      ],
-      [
-        "Architecture decision",
-        "Partition by when the ad aired, publish through write-audit-publish branches, store Kafka offsets in Iceberg after the data, and close each day's invoice on the event-time watermark."
-      ],
-      [
-        "Trade-off",
-        "A Python pipeline anyone can run without a JVM, with Spark brought in on the same tables for merge-on-read deletes and native maintenance."
-      ],
-      [
-        "Failure / risk",
-        "A bad batch reaching billing; a crash double-counting; a late beacon editing a sent invoice; an erasure that only hides rows."
-      ],
-      [
-        "Control",
-        "SQL audits on a branch before publish; idempotent loads; immutable invoices with adjustments for late data; erasure proven by reading every Parquet file and manifest on disk."
-      ],
-      [
-        "Evidence",
-        "A corrupted batch never reached main. After a mid-batch crash, every beacon landed once and invoices matched what aired, with the same numbers against real Kafka. A merge-on-read delete left a viewer in 9 data files until Spark's maintenance removed every trace."
-      ],
-      [
-        "Business consequence",
-        "Billing an advertiser can trust, and a privacy erasure a regulator can be shown, built on the open table format that began at Netflix."
-      ]
-    ],
-    "limit": "Synthetic beacon data. Kafka, the REST catalog, S3 and Spark run in CI; object storage there is an S3 emulator, not AWS S3. One consumer process. Pacing is a signal, not an ad server."
   },
   {
     "id": "databricks-ai-ready-lakehouse",

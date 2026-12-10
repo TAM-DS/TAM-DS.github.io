@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import hashlib
 
-LLMS_DATE = 'December 5, 2026'
+LLMS_DATE = 'December 10, 2026'
 ROOT = Path(__file__).parent
 ASSET_VERSION = hashlib.sha256(b''.join(
     ROOT.joinpath(name).read_bytes()
@@ -28,7 +28,7 @@ PERSON = {
         ('Research Desk', 'capital-markets-research-desk'), ('Investment Gems', 'investment-gems'), ('Paper Trading Floor', 'paper-trading-floor')]],
 }
 
-FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="4" fill="#bd93f9"/><path d="M9 11h22v4h-9v16h-4V15H9z" fill="#282a36"/></svg>'
+FAVICON = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="4" fill="#F5A524"/><path d="M9 11h22v4h-9v16h-4V15H9z" fill="#0B1020"/></svg>'
 from urllib.parse import quote
 ICON_URL = 'data:image/svg+xml,' + quote(FAVICON, safe='')
 
@@ -36,7 +36,7 @@ def header(active):
     links = [('index.html', 'Perspective', 'home'), ('evidence.html', 'Evidence', 'evidence'), ('approach.html', 'Approach', 'approach')]
     nav = ''.join(f'<a href="{href}"' + (' aria-current="page"' if key == active else '') + f'>{name}</a>' for href, name, key in links)
     return f'''<a class="skip" href="#main">Skip to content</a>
-    <header class="header"><div class="wrap nav"><a class="identity" href="index.html" aria-label="Tracy Anne Griffin Manning home"><span class="mark" aria-hidden="true">T</span><span>Tracy Anne Griffin Manning<small>Data &amp; AI Solutions Engineering | Technical Sales &amp; Advisory | Enterprise Delivery &amp; Governance | AWS · GCP · Databricks | Governed Agentic AI</small></span></a><nav class="nav-links" aria-label="Main navigation">{nav}</nav></div></header>'''
+    <header class="header"><div class="wrap nav"><a class="identity" href="index.html" aria-label="Tracy Anne Griffin Manning home"><span class="mark" aria-hidden="true">T</span><span>Tracy Anne Griffin Manning<small>Data &amp; AI Solutions Engineering · Austin, Texas</small></span></a><nav class="nav-links" aria-label="Main navigation">{nav}</nav></div></header>'''
 
 def footer():
     return '''<footer class="footer"><div class="wrap footer-row"><span>Tracy Anne Griffin Manning · Austin, Texas</span><nav class="footer-links" aria-label="Professional links"><a href="https://github.com/TAM-DS" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/tracymanning" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a><a href="mailto:tmanning@post.harvard.edu">Email</a><a href="https://x.com/AgenticArch1" target="_blank" rel="noopener noreferrer">X<span class="visually-hidden"> (opens in a new tab)</span></a><a href="llms.txt">llms.txt</a></nav></div></footer>'''
@@ -51,7 +51,7 @@ def page(filename, title, desc, active, body, scripts=''):
     for asset in ('projects.js', 'explorer.js'):
         scripts = scripts.replace(f'src="{asset}"', f'src="{asset}?v={ASSET_VERSION}"')
     ROOT.joinpath(filename).write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#282a36"><meta name="robots" content="index, follow"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{ORIGIN}{path}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" type="image/svg+xml" href="{ICON_URL}"><link rel="stylesheet" href="styles.css?v={ASSET_VERSION}"><script type="application/ld+json">{json.dumps(PERSON, ensure_ascii=False)}</script>{scripts}</head><body>{header(active)}{body}{footer()}</body></html>''')
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0B1020"><meta name="robots" content="index, follow"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{ORIGIN}{path}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" type="image/svg+xml" href="{ICON_URL}"><link rel="stylesheet" href="styles.css?v={ASSET_VERSION}"><script type="application/ld+json">{json.dumps(PERSON, ensure_ascii=False)}</script>{scripts}</head><body>{header(active)}{body}{footer()}</body></html>''')
 
 PROJECTS = json.loads(ROOT.joinpath('projects.js').read_text().split('=', 1)[1].strip().rstrip(';'))
 PERSON['subjectOf'] = [{'@type': 'SoftwareSourceCode', 'name': p['name'], 'url': p['repo']} for p in PROJECTS[:10]]
@@ -87,6 +87,7 @@ LLMS_EXTRA = {
     'deadbolt': ' Published v0.1.0 GitHub Marketplace Action with SARIF output and sixty automated tests.',
     'agent-foundry': ' The documented live AWS DEV workflow passed 399 tests and verified artifacts through S3 read-back.',
     'ai-ready-data-platform': ' Thirty-five tests passed.',
+    'bingebook': ' Live dashboard: https://tam-ds.github.io/bingebook/.',
 }
 
 def llms_entry(p):
@@ -106,7 +107,7 @@ She started in trade settlements, where 99% was not good enough, so she learned 
 - Name: Tracy Anne Griffin Manning; professional short name: Tracy Manning.
 - Focus: Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance | AWS · GCP · Databricks | Governed Agentic AI.
 - Current practice: Founder, Apex AI|ML Engineering LLC. Enterprise engagement details remain confidential.
-- Career (from the professional resume): Lehman Brothers, promoted from junior to senior settlement trader within six months with 99% settlement success; MassMutual, three promotions in five years from sales to investment analyst to consultant, working as right hand to the CFO and coordinating 200+ senior contributors; co-founder, Minotaur Consulting. Harvard University alumna.
+- Career (from the professional resume): Lehman Brothers, promoted from junior to senior settlement trader within six months with 99% settlement success; MassMutual, three promotions in five years from sales to investment analyst to consultant, working in the Office of the CIO, coordinating 200+ senior contributors and cutting manual reporting by 30%; co-founder, Minotaur Consulting, leading a team of 7, with $1.2M+ in annual cloud savings and a 65% gain in client process efficiency. Harvard University alumna.
 - Data engineering: SQL, Python, DuckDB, Apache Spark (PySpark), Apache Iceberg, Apache Kafka and Databricks.
 - Cloud and delivery: AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, Linux and CI/CD.
 - AI development: Claude Code, the Claude Agent SDK and MCP; OpenAI APIs and Agents SDK; OpenAI Codex.
