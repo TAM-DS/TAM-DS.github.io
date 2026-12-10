@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>org_c mappings — FirstSync</title>
+  <style>
+    :root {
+      --ink: #1a2b3c; --muted: #5b6b7b; --line: #e3e8ee; --bg: #f7f9fc;
+      --accent: #2563eb; --ok: #15803d; --warn: #b45309; --stop: #b91c1c; --ask: #6d28d9;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    header { background: var(--card); border-bottom: 1px solid var(--line); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+    header a.brand { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 17px; }
+    header .tag { color: var(--muted); font-size: 13px; }
+    main { padding: 28px 0 64px; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    h2 { font-size: 17px; margin: 28px 0 10px; }
+    p.lead { color: var(--muted); margin-top: 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 18px 20px; margin: 14px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+      vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase;
+      letter-spacing: .03em; }
+    code { background: #eef2f7; border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+    .btn { display: inline-block; background: var(--accent); color: #fff; border: 0;
+      border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-decoration: none; }
+    .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    .pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px;
+      font-weight: 600; }
+    .pill.clean { background: #e7f6ec; color: var(--ok); }
+    .pill.warning { background: #fdf0e3; color: var(--warn); }
+    .pill.needs_decision { background: #f0e9fb; color: var(--ask); }
+    .pill.blocking { background: #fbe9e9; color: var(--stop); }
+    .pill.custom { background: #eef2f7; color: var(--muted); }
+    .steps { display: flex; gap: 6px; font-size: 12px; color: var(--muted); margin: 0 0 18px; }
+    .steps span.on { color: var(--accent); font-weight: 700; }
+    .muted { color: var(--muted); }
+    .big { font-size: 30px; font-weight: 700; }
+    ul.plain { margin: 6px 0; padding-left: 18px; }
+    .banner { border-left: 3px solid var(--accent); background: #eef4ff; padding: 10px 14px;
+      border-radius: 0 8px 8px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="../../index.html">FirstSync</a>
+    <span class="tag">customer onboarding — Claude proposes, a person authorizes</span>
+  </div></header>
+  <main><div class="wrap"><p class="banner" style="margin:0 0 18px">Static walkthrough. Every page was produced by the real FirstSync engines on synthetic orgs, with Claude's saved proposals. Buttons move between recorded steps; nothing is sent anywhere. <a href="https://github.com/TAM-DS/firstsync">Run it yourself</a>.</p>
+    
+<h1>Proposed mappings — org_c</h1>
+<p class="lead">Each target field, where Claude proposes it comes from, and why. Fields with
+a question need your decision before approval.</p>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Target</th><th>Source</th><th>Conf.</th><th>Reason / question</th></tr></thead>
+    <tbody>
+      
+      <tr>
+        <td><code>accounts.customer_since</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>high</td>
+        <td>
+          No readable Account field holds a customer-start date; optional, left unmapped.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.external_id</code></td>
+        <td><code>Account.Id</code></td>
+        <td>high</td>
+        <td>
+          Source record Id.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.industry</code></td>
+        <td><code>Account.Industry_Text__c</code></td>
+        <td>high</td>
+        <td>
+          Free text industry with inconsistent spellings/case (Tech, Fin. Services, &#39;energy &#39;, RETAIL); normalized to canonical names. Tested 40/40.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.name</code></td>
+        <td><code>Account.Name</code></td>
+        <td>high</td>
+        <td>
+          Company name, required, string.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.owner_email</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>high</td>
+        <td>
+          Owner is not exposed in Account fields; optional, left unmapped.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.tier</code></td>
+        <td><code>Account.Tier__c</code></td>
+        <td>low</td>
+        <td>
+          Values Gold/Silver/Bronze do not obviously correspond to free/standard/enterprise; nothing in the org defines the relationship.
+          
+          <div class="banner" style="margin-top:6px"><strong>Asks:</strong> How should Tier__c map to the target tier? I assumed Gold→enterprise, Silver→standard, Bronze→free, but Bronze may not mean a free (non-paying) account. Please confirm or correct.</div>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.website</code></td>
+        <td><code>Account.Website</code></td>
+        <td>high</td>
+        <td>
+          URL field, same meaning.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.external_id</code></td>
+        <td><code>Task.Id</code></td>
+        <td>high</td>
+        <td>
+          Source record Id.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.kind</code></td>
+        <td><code>Task.Kind__c</code></td>
+        <td>low</td>
+        <td>
+          Variants (Meeting/mtg, call/phone call, Email) normalize cleanly, but &#39;other&#39; (12/50) has no target value (call, email, meeting, task).
+          
+          <div class="banner" style="margin-top:6px"><strong>Asks:</strong> About 24% of tasks have Kind__c=&#39;other&#39;, which isn&#39;t in the target enum. Should these map to &#39;task&#39;?</div>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.notes</code></td>
+        <td><code>Task.Description</code></td>
+        <td>high</td>
+        <td>
+          Comments text.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.occurred_at</code></td>
+        <td><code>Task.ActivityDate</code></td>
+        <td>medium</td>
+        <td>
+          Only date on Task; it is a date-only due date, so time is midnight UTC. Many tasks are &#39;Not Started&#39; yet dated in the past, so it may not be when it occurred.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.related_external_id</code></td>
+        <td><code>Task.WhatId</code></td>
+        <td>high</td>
+        <td>
+          Id of the related Account/Opportunity, same as their external_ids.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.related_type</code></td>
+        <td><code>Task.WhatId</code></td>
+        <td>high</td>
+        <td>
+          Id prefix 001=Account, 006=Opportunity; tested 50/50.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.subject</code></td>
+        <td><code>Task.Subject</code></td>
+        <td>high</td>
+        <td>
+          Same meaning. Subject is optional in Salesforce but required in target; blanks would fail.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.account_external_id</code></td>
+        <td><code>Contact.AccountId</code></td>
+        <td>high</td>
+        <td>
+          Reference to Account; values match Account Ids.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.email</code></td>
+        <td><code>Contact.Email</code></td>
+        <td>high</td>
+        <td>
+          Email field; all sampled records populated. Target requires it, so any contact without email in the full 120 would fail.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.external_id</code></td>
+        <td><code>Contact.Id</code></td>
+        <td>high</td>
+        <td>
+          Source record Id.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.first_name</code></td>
+        <td><code>Contact.FirstName</code></td>
+        <td>high</td>
+        <td>
+          Same meaning.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.last_name</code></td>
+        <td><code>Contact.LastName</code></td>
+        <td>high</td>
+        <td>
+          Same meaning.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.phone</code></td>
+        <td><code>Contact.Phone</code></td>
+        <td>high</td>
+        <td>
+          US-format phones normalize to E.164; tested 50/50.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.role</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>high</td>
+        <td>
+          Only Title (job title) exists, and the target says role is buying-relationship role, not job title. Optional, left unmapped.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.account_external_id</code></td>
+        <td><code>Opportunity.AccountId</code></td>
+        <td>high</td>
+        <td>
+          Reference to Account.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.amount</code></td>
+        <td><code>Opportunity.Amount</code></td>
+        <td>high</td>
+        <td>
+          Currency amount, populated in sample. Amount is optional in Salesforce but required in target; any null amounts in the full 80 would fail.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.close_date</code></td>
+        <td><code>Opportunity.CloseDate</code></td>
+        <td>high</td>
+        <td>
+          Date, same meaning.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.currency</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>medium</td>
+        <td>
+          No currency field exists in the org (single-currency); target default is USD.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.external_id</code></td>
+        <td><code>Opportunity.Id</code></td>
+        <td>high</td>
+        <td>
+          Source record Id.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.name</code></td>
+        <td><code>Opportunity.Name</code></td>
+        <td>high</td>
+        <td>
+          Same meaning.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.owner_email</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>high</td>
+        <td>
+          Owner not exposed on Opportunity; optional, left unmapped.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.stage</code></td>
+        <td><code>Opportunity.StageName</code></td>
+        <td>low</td>
+        <td>
+          Custom stages. Clear: Signed→closed_won, Dead→closed_lost. Discovery→lead, Demo Scheduled→qualified, Contract Out→proposal are my assumptions. &#39;Verbal Commit&#39; appears in data (7/50) but is not in the describe picklist and has no obvious target.
+          
+          <div class="banner" style="margin-top:6px"><strong>Asks:</strong> Which target stage should &#39;Verbal Commit&#39; map to (likely negotiation)? Also confirm Discovery→lead, Demo Scheduled→qualified, Contract Out→proposal (vs negotiation).</div>
+          
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+<div class="row">
+  <a class="btn" href="../../org/org_c/dryrun.html">Dry-run preview →</a>
+  <a class="btn secondary" href="../../org/org_c/mapped.html">Back</a>
+</div>
+
+  </div></main>
+</body>
+</html>

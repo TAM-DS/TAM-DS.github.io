@@ -81,6 +81,7 @@ LLMS_EXTRA = {
         ' Apache Spark verifies results on the same Iceberg tables.'
     ),
     'firstsync': (
+        ' Static demo: https://tam-ds.github.io/firstsync/.'
         ' The repository also carries its Claude Code governance: CLAUDE.md rules, allow/ask/deny permissions,'
         ' hooks that block writes and held-out evaluation data, and a test that enforces the read-only tool allowlist.'
     ),

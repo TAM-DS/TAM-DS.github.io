@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>org_a mappings — FirstSync</title>
+  <style>
+    :root {
+      --ink: #1a2b3c; --muted: #5b6b7b; --line: #e3e8ee; --bg: #f7f9fc;
+      --accent: #2563eb; --ok: #15803d; --warn: #b45309; --stop: #b91c1c; --ask: #6d28d9;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink);
+      font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    header { background: var(--card); border-bottom: 1px solid var(--line); }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+    header .wrap { display: flex; align-items: center; gap: 12px; height: 60px; }
+    header a.brand { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 17px; }
+    header .tag { color: var(--muted); font-size: 13px; }
+    main { padding: 28px 0 64px; }
+    h1 { font-size: 24px; margin: 0 0 4px; }
+    h2 { font-size: 17px; margin: 28px 0 10px; }
+    p.lead { color: var(--muted); margin-top: 0; }
+    .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+      padding: 18px 20px; margin: 14px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line);
+      vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase;
+      letter-spacing: .03em; }
+    code { background: #eef2f7; border-radius: 4px; padding: 1px 5px; font-size: 13px; }
+    .btn { display: inline-block; background: var(--accent); color: #fff; border: 0;
+      border-radius: 8px; padding: 10px 18px; font-size: 14px; font-weight: 600;
+      cursor: pointer; text-decoration: none; }
+    .btn.secondary { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-top: 14px; }
+    .pill { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px;
+      font-weight: 600; }
+    .pill.clean { background: #e7f6ec; color: var(--ok); }
+    .pill.warning { background: #fdf0e3; color: var(--warn); }
+    .pill.needs_decision { background: #f0e9fb; color: var(--ask); }
+    .pill.blocking { background: #fbe9e9; color: var(--stop); }
+    .pill.custom { background: #eef2f7; color: var(--muted); }
+    .steps { display: flex; gap: 6px; font-size: 12px; color: var(--muted); margin: 0 0 18px; }
+    .steps span.on { color: var(--accent); font-weight: 700; }
+    .muted { color: var(--muted); }
+    .big { font-size: 30px; font-weight: 700; }
+    ul.plain { margin: 6px 0; padding-left: 18px; }
+    .banner { border-left: 3px solid var(--accent); background: #eef4ff; padding: 10px 14px;
+      border-radius: 0 8px 8px 0; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap">
+    <a class="brand" href="../../index.html">FirstSync</a>
+    <span class="tag">customer onboarding — Claude proposes, a person authorizes</span>
+  </div></header>
+  <main><div class="wrap"><p class="banner" style="margin:0 0 18px">Static walkthrough. Every page was produced by the real FirstSync engines on synthetic orgs, with Claude's saved proposals. Buttons move between recorded steps; nothing is sent anywhere. <a href="https://github.com/TAM-DS/firstsync">Run it yourself</a>.</p>
+    
+<h1>Proposed mappings — org_a</h1>
+<p class="lead">Each target field, where Claude proposes it comes from, and why. Fields with
+a question need your decision before approval.</p>
+
+<div class="card">
+  <table>
+    <thead><tr><th>Target</th><th>Source</th><th>Conf.</th><th>Reason / question</th></tr></thead>
+    <tbody>
+      
+      <tr>
+        <td><code>accounts.customer_since</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>high</td>
+        <td>
+          No readable customer-since date on Account (CreatedDate not exposed). Optional, left unmapped.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.external_id</code></td>
+        <td><code>Account.Id</code></td>
+        <td>high</td>
+        <td>
+          Source record Id.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.industry</code></td>
+        <td><code>Account.Industry</code></td>
+        <td>high</td>
+        <td>
+          Picklist of industry names; target is free text, so copy.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.name</code></td>
+        <td><code>Account.Name</code></td>
+        <td>high</td>
+        <td>
+          Company name, required string.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.owner_email</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>high</td>
+        <td>
+          Owner is not readable on Account. Optional, left unmapped.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.tier</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>high</td>
+        <td>
+          No tier/plan field is readable on Account. Optional, left unmapped.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>accounts.website</code></td>
+        <td><code>Account.Website</code></td>
+        <td>high</td>
+        <td>
+          URL field maps directly.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.external_id</code></td>
+        <td><code>Task.Id</code></td>
+        <td>high</td>
+        <td>
+          Source record Id.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.kind</code></td>
+        <td><code>Task.Type</code></td>
+        <td>high</td>
+        <td>
+          Call/Email/Meeting map directly; Other maps to task. Tested 50/50.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.notes</code></td>
+        <td><code>Task.Description</code></td>
+        <td>high</td>
+        <td>
+          Comments text maps to notes.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.occurred_at</code></td>
+        <td><code>Task.ActivityDate</code></td>
+        <td>low</td>
+        <td>
+          The only date on Task is ActivityDate, a due date (date only). Cast to midnight UTC works, but about half of the samples are Not Started, so they may not have occurred.
+          
+          <div class="banner" style="margin-top:6px"><strong>Asks:</strong> Task only has a due date, not a completion time. Is it acceptable to use ActivityDate as occurred_at? And should Not Started tasks (not yet done) be migrated as activities or skipped?</div>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.related_external_id</code></td>
+        <td><code>Task.WhatId</code></td>
+        <td>high</td>
+        <td>
+          Polymorphic reference to Account or Opportunity, which are the external_ids of the target records.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.related_type</code></td>
+        <td><code>Task.WhatId</code></td>
+        <td>high</td>
+        <td>
+          Id prefix 001 = account, 006 = deal; all samples matched.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>activities.subject</code></td>
+        <td><code>Task.Subject</code></td>
+        <td>medium</td>
+        <td>
+          Direct match; Subject is optional in Salesforce but required in the target. Sampled values were all present.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.account_external_id</code></td>
+        <td><code>Contact.AccountId</code></td>
+        <td>medium</td>
+        <td>
+          Reference to Account, matches Account.Id values. AccountId is optional in Salesforce but required in the target; all sampled 50 of 120 contacts have it, but the rest were not seen.
+          
+          <div class="banner" style="margin-top:6px"><strong>Asks:</strong> Contact.AccountId is optional in Salesforce but required in the target. If any contacts have no account, should they be skipped or assigned to a placeholder account?</div>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.email</code></td>
+        <td><code>Contact.Email</code></td>
+        <td>medium</td>
+        <td>
+          Email field maps directly. It is optional in Salesforce but required in the target; sample values were all present but masked, and only 50 of 120 records were seen.
+          
+          <div class="banner" style="margin-top:6px"><strong>Asks:</strong> Contact.Email is optional in Salesforce but required in the target. Contacts without an email cannot be migrated as-is; should they be skipped?</div>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.external_id</code></td>
+        <td><code>Contact.Id</code></td>
+        <td>high</td>
+        <td>
+          Source record Id.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.first_name</code></td>
+        <td><code>Contact.FirstName</code></td>
+        <td>high</td>
+        <td>
+          Direct match.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.last_name</code></td>
+        <td><code>Contact.LastName</code></td>
+        <td>high</td>
+        <td>
+          Direct match, required in both.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.phone</code></td>
+        <td><code>Contact.Phone</code></td>
+        <td>high</td>
+        <td>
+          US-format numbers; normalize_phone with country code 1 succeeded on all samples.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>contacts.role</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>high</td>
+        <td>
+          Target role is the buying-relationship role, not job title. Contact.Title holds job titles (CTO, Analyst, etc.) and is not a reliable stand-in. Optional, left unmapped.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.account_external_id</code></td>
+        <td><code>Opportunity.AccountId</code></td>
+        <td>high</td>
+        <td>
+          Reference to Account; populated in all samples.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.amount</code></td>
+        <td><code>Opportunity.Amount</code></td>
+        <td>high</td>
+        <td>
+          Currency field, populated in all samples.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.close_date</code></td>
+        <td><code>Opportunity.CloseDate</code></td>
+        <td>high</td>
+        <td>
+          ISO date, direct.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.currency</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>medium</td>
+        <td>
+          No currency field readable on Opportunity (no CurrencyIsoCode). Using target default USD.
+          
+          <div class="banner" style="margin-top:6px"><strong>Asks:</strong> The org exposes no currency field. Are all opportunities in USD?</div>
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.external_id</code></td>
+        <td><code>Opportunity.Id</code></td>
+        <td>high</td>
+        <td>
+          Source record Id.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.name</code></td>
+        <td><code>Opportunity.Name</code></td>
+        <td>high</td>
+        <td>
+          Direct match.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.owner_email</code></td>
+        <td><span class="muted">— none —</span></td>
+        <td>high</td>
+        <td>
+          Owner is not readable on Opportunity. Optional, left unmapped.
+          
+        </td>
+      </tr>
+      
+      <tr>
+        <td><code>deals.stage</code></td>
+        <td><code>Opportunity.StageName</code></td>
+        <td>high</td>
+        <td>
+          Each of the six picklist values maps one-to-one to a target stage; tested 50/50.
+          
+        </td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+<div class="row">
+  <a class="btn" href="../../org/org_a/dryrun.html">Dry-run preview →</a>
+  <a class="btn secondary" href="../../org/org_a/mapped.html">Back</a>
+</div>
+
+  </div></main>
+</body>
+</html>
