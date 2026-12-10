@@ -21,7 +21,7 @@ She started in trade settlements, where 99% was not good enough, so she learned 
 - [Perspective](https://tam-ds.github.io/): Professional positioning, the delivery discipline and selected evidence.
 - [Evidence explorer](https://tam-ds.github.io/evidence.html): Every project by business problem or capability, with explicit evidence limits.
 - [Architecture and governance](https://tam-ds.github.io/approach.html): Decision authority, current evidence, execution controls and recovery.
-- [FirstSync demo](https://tam-ds.github.io/demo.html): Interactive onboarding demo with synthetic orgs and precomputed proposals.
+- [BALLAST walkthrough](https://tam-ds.github.io/demo.html): Interactive supply-chain decision walkthrough with synthetic scenarios and precomputed outcomes.
 
 ## Featured projects
 

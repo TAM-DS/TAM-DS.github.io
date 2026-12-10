@@ -119,7 +119,7 @@ She started in trade settlements, where 99% was not good enough, so she learned 
 - [Perspective]({ORIGIN}/): Professional positioning, the delivery discipline and selected evidence.
 - [Evidence explorer]({ORIGIN}/evidence.html): Every project by business problem or capability, with explicit evidence limits.
 - [Architecture and governance]({ORIGIN}/approach.html): Decision authority, current evidence, execution controls and recovery.
-- [FirstSync demo]({ORIGIN}/demo.html): Interactive onboarding demo with synthetic orgs and precomputed proposals.
+- [BALLAST walkthrough]({ORIGIN}/demo.html): Interactive supply-chain decision walkthrough with synthetic scenarios and precomputed outcomes.
 
 ## Featured projects
 
