@@ -153,9 +153,9 @@ window.PROJECTS = [
     "name": "Arbiter-MCP",
     "sector": "AI cost control · coding agents",
     "category": "MCP sub-task router",
-    "status": "72 offline tests · two live runs on a laptop",
+    "status": "80 offline tests · two live runs on a laptop",
     "summary": "Hand routine coding subtasks to a free local model, keep hard ones with the frontier agent, and return only output that passes static checks.",
-    "proof": "Live on qwen2.5-coder:7b: 23 of 28 local outputs passed, all 5 rejections justified, about 2 seconds each at $0 API spend.",
+    "proof": "Routing rules: 92% correct vs. a 40% size-only baseline. Live on qwen2.5-coder:7b: 23 of 28 local outputs passed, all 5 rejections justified, about 2 seconds each at $0 API spend.",
     "scope": "Hand-labeled eval set · every live output reviewed by hand",
     "repo": "https://github.com/TAM-DS/arbiter-MCP",
     "evidence": "https://github.com/TAM-DS/arbiter-MCP#results",
@@ -190,10 +190,10 @@ window.PROJECTS = [
       ],
       [
         "Business consequence",
-        "Lower token spend on routine work, with a receipt for every routing decision."
+        "Lower token spend where the input is short and the output is long, with a receipt for every routing decision. Savings are counted net of the tokens the host spends handing work off."
       ]
     ],
-    "limit": "A 40-task eval set labeled by the builder. Static checks can't catch a wrong expected value in a generated test. Savings stay unpriced until current rates are configured."
+    "limit": "A 40-task eval set labeled by the builder. Static checks can't catch a wrong expected value in a generated test. Large inline payloads cost more to hand off than they save, until file-path handoff lands. Savings stay unpriced until current rates are configured."
   },
   {
     "id": "jackline",
