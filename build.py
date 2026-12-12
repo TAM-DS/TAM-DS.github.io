@@ -89,6 +89,7 @@ LLMS_EXTRA = {
     'agent-foundry': ' The documented live AWS DEV workflow passed 399 tests and verified artifacts through S3 read-back.',
     'ai-ready-data-platform': ' Thirty-five tests passed.',
     'bingebook': ' Live dashboard: https://tam-ds.github.io/bingebook/.',
+    'arbiter-mcp': ' Optional Rust policy gate with tested parity; linear-time regex, measured against Python on a ReDoS pattern.',
 }
 
 def llms_entry(p):

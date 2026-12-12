@@ -149,6 +149,53 @@ window.PROJECTS = [
     "limit": "No customers. Hosted demo uses synthetic orgs and precomputed model proposals; downstream engines run server-side. Salesforce REST validation is mocked, not a live-org proof."
   },
   {
+    "id": "arbiter-mcp",
+    "name": "Arbiter-MCP",
+    "sector": "AI cost control · coding agents",
+    "category": "MCP sub-task router",
+    "status": "72 offline tests · two live runs on a laptop",
+    "summary": "Hand routine coding subtasks to a free local model, keep hard ones with the frontier agent, and return only output that passes static checks.",
+    "proof": "Live on qwen2.5-coder:7b: 23 of 28 local outputs passed, all 5 rejections justified, about 2 seconds each at $0 API spend.",
+    "scope": "Hand-labeled eval set · every live output reviewed by hand",
+    "repo": "https://github.com/TAM-DS/arbiter-MCP",
+    "evidence": "https://github.com/TAM-DS/arbiter-MCP#results",
+    "evidenceLabel": "Read the results, misses included",
+    "problems": [
+      "operations",
+      "authority",
+      "auditability"
+    ],
+    "capabilities": [
+      "governance",
+      "decisions",
+      "reliability"
+    ],
+    "stack": "Python · MCP · Ollama · Rust (PyO3) policy gate · hash-chained receipts · GitHub Actions",
+    "brief": [
+      [
+        "Pain point",
+        "Coding agents spend frontier tokens on boilerplate: unit tests, docstrings, renames."
+      ],
+      [
+        "Architecture decision",
+        "An MCP tool classifies each subtask with explainable rules and sends only routine work to a model on the same machine. It never calls a paid API."
+      ],
+      [
+        "Control",
+        "A policy gate flags secrets and personal data, and static checks reject output that changes behavior, copies the code under test or leaks a secret. Model output is never executed."
+      ],
+      [
+        "Evidence",
+        "The first live run scored 28 of 28 and was hollow. A hand review found 8 problems; checks built from them gave 23 of 28 on the next run, with every rejection justified."
+      ],
+      [
+        "Business consequence",
+        "Lower token spend on routine work, with a receipt for every routing decision."
+      ]
+    ],
+    "limit": "A 40-task eval set labeled by the builder. Static checks can't catch a wrong expected value in a generated test. Savings stay unpriced until current rates are configured."
+  },
+  {
     "id": "jackline",
     "name": "Jackline",
     "sector": "Agent runtime governance",
