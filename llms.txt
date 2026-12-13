@@ -36,6 +36,21 @@ She started in trade settlements, where 99% was not good enough, so she learned 
 - [SignalDesk](https://github.com/TAM-DS/signaldesk-acquisition-intelligence): Turn OpenAI-powered company research into evidence-linked, human-reviewed decisions with bounded Salesforce access. Limits: Local single-user reference application without authentication. Salesforce proof is a limited developer-operated run on synthetic Leads; automated provider tests are mocked. Citation provenance does not prove claim accuracy. Delivery is simulated; no autonomous CRM writes, production deployment or measured customer ROI.
 - [Agent Foundry](https://github.com/TAM-DS/agent-foundry): An agent can become more capable without quietly becoming more powerful. The documented live AWS DEV workflow passed 399 tests and verified artifacts through S3 read-back. Limits: AWS DEV proof, not a customer-production system. TEST and PROD identities remain permissionless; approver authentication is external to v1.
 
+
+## OpenAI, Codex and Dot engineering workflow
+
+- OpenAI: uses OpenAI models and APIs for bounded company research, structured outputs, and AI-generated proposals grounded in supplied evidence.
+- Codex: repository-level engineering workflow for implementation, debugging, code review, test-driven iteration and CI-oriented validation.
+- Dot: persistent agentic work and continuity across multi-step engineering projects. Tool assistance accelerates work; deterministic tests, policy gates, human approvals and inspectable evidence remain authoritative.
+
+### Representative project evidence
+
+- [Monster Light](https://github.com/TAM-DS/monster-light): OpenAI-backed paper-trading proposals with separate human authorization, fresh execution evidence, deterministic portfolio validation and append-only trade audit. Verified suite: 532 tests and 58 subtests. Paper trading only; no broker integration or real-money execution.
+- [SignalDesk Acquisition Intelligence](https://github.com/TAM-DS/signaldesk-acquisition-intelligence): OpenAI Responses API research with web search, source-linked evidence, bounded request activity, Do Not Contact suppression and a limited read-only Salesforce integration. Selected for the public XERJ code-reference corpus. Single-user local reference application; delivery is simulated and no autonomous outreach is performed.
+- [Capital Markets Research Desk](https://github.com/TAM-DS/capital-markets-research-desk): Python-calculated historical market evidence, fixed SMA20 chronological holdout, and optional CrewAI research / skeptical review. Latest documented suite: 45 tests. Historical research only; the demonstrated strategy underperformed its benchmark in the recorded sample. No broker or real-money execution.
+- [Idempotent Data Engineering](https://github.com/TAM-DS/idempotent-data-engineering): SQL and DuckDB warehouse, dimensional modeling, analytical marts and MERGE-based snapshot maintenance. The full build uses rebuild semantics; individual stages are not independently replay-safe, and the repository does not claim distributed exactly-once processing.
+- [AEGIS Analyst](https://github.com/TAM-DS/aegis-analyst): deterministic security-investigation graph, ATT&CK mapping, separate Python policy engine, allowlisted sandbox and human approval before simulated containment. No production EDR, identity-provider or network changes.
+
 ## Architecting with Claude
 
 - [Claude architecture evidence](https://github.com/TAM-DS/TAM-DS/blob/main/CLAUDE_ARCHITECTURE.md): Maps her repositories to five areas of Claude solution architecture: agentic architecture, tool and MCP design, Claude Code configuration, prompt engineering and structured output, and context management and reliability, with honest limits.
