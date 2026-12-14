@@ -102,6 +102,53 @@ window.PROJECTS = [
     "limit": "Synthetic viewership and simulated participants. Play money only, simulated approval, no production storage or authentication."
   },
   {
+    "id": "mandate",
+    "name": "Mandate",
+    "sector": "Ad sales · live sports · commercial clearance",
+    "category": "Clearance engine for live-broadcast ad placements",
+    "status": "30 tests · 40-case eval with a held-out set",
+    "summary": "Before a sponsor's spot runs in a live international broadcast, check it against contract exclusivity, regional ad rules, impression caps and brand-safety clauses, and answer CLEAR, BLOCK or REFUSE with the reason.",
+    "proof": "40 of 40 correct, 0 false clears, 7 of 7 refusals when evidence was missing or conflicting. Vector-only RAG over the same facts: 24 of 40, with 14 false clears and no refusals.",
+    "scope": "Fictional brands, contracts and rules · 40 hand-labeled requests, 12 held out and run once",
+    "repo": "https://github.com/TAM-DS/mandate",
+    "evidence": "https://github.com/TAM-DS/mandate#results",
+    "evidenceLabel": "Read the results, known limit included",
+    "problems": [
+      "authority",
+      "auditability",
+      "operations"
+    ],
+    "capabilities": [
+      "governance",
+      "decisions",
+      "reliability"
+    ],
+    "stack": "Python · DuckDB · Ladybug graph (Cypher) · local vector search · MCP · hash-chained receipts · GitHub Actions",
+    "brief": [
+      [
+        "Pain point",
+        "Before a spot airs, legal, finance and ad ops have to confirm exclusivity, regional rules, caps and brand safety. The answers sit in contracts, rules tables and transcripts, and the contract names a region, not the city the match is in."
+      ],
+      [
+        "Architecture decision",
+        "Each question goes to the store that answers it exactly: SQL for caps and rule times, a Cypher graph for exclusivity across territories and parent companies, vector search for clause text. A fixed router picks the store; no model chooses the route."
+      ],
+      [
+        "Control",
+        "The gate refuses on missing or conflicting evidence, never on a similarity score, and names the reason. A failed check outranks a refusal. Every decision leaves a hash-chained receipt that holds ids, never contract or transcript text."
+      ],
+      [
+        "Evidence",
+        "40 of 40 on hand-labeled requests, 12 of 12 held out. Plain RAG over the same facts scored 24 of 40 with 14 false clears, and 30 of 40 even when reading half the corpus. It could never refuse."
+      ],
+      [
+        "Business consequence",
+        "Spots that shouldn't run don't, and the ones that need a person reach one, with a receipt legal can read. About 20 ms and $0 per decision."
+      ]
+    ],
+    "limit": "A small, fictional world written by one person, who also wrote the labels and the engine. Brand safety matches words, not meaning: a scuffle described without violence words is cleared, and that case is kept as a known limit. Local slot times only, and exclusivity grants are pre-extracted from contracts."
+  },
+  {
     "id": "firstsync",
     "name": "FirstSync",
     "sector": "Enterprise onboarding",
