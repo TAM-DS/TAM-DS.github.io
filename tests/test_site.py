@@ -16,6 +16,11 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(entries), len(set(entries)), 'a repository is listed twice')
         self.assertIn('> Build for the 1%. Every number has to reconcile.', text)
 
+    def test_location_is_city_and_state_only(self):
+        self.assertIn('<p class="h-meta">Austin, Texas</p>', (ROOT/'index.html').read_text())
+        self.assertIn('<dt>Location</dt><dd>Austin, Texas</dd>', (ROOT/'approach.html').read_text())
+        self.assertIn('- Location: Austin, Texas', (ROOT/'llms.txt').read_text().splitlines())
+
     def test_homepage_uses_canonical_message_and_demo(self):
         html = (ROOT/'index.html').read_text()
         self.assertIn('<h1>Build for the 1%.<br><em>Every number has to reconcile.</em></h1>', html)

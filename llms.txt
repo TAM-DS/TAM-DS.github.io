@@ -13,7 +13,7 @@ Her focus on exceptions comes from her early career in Wall Street trade settlem
 - Data engineering: SQL, Python, DuckDB, Apache Spark (PySpark), Apache Iceberg, Apache Kafka and Databricks.
 - Cloud and delivery: AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, Linux and CI/CD.
 - AI development: Claude Code, the Claude Agent SDK and MCP; OpenAI APIs and Agents SDK; OpenAI Codex.
-- Location: Based in Austin, Texas. Open to remote, hybrid or in-office roles, to relocating to Dallas–Fort Worth, and to regular on-site travel.
+- Location: Austin, Texas
 - Email: tmanning@post.harvard.edu.
 
 ## Site pages
