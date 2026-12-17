@@ -41,3 +41,25 @@ class SiteTests(unittest.TestCase):
         html = (ROOT/'demo.html').read_text()
         self.assertIn('precomputed', html)
         self.assertIn('not authenticated authority', html)
+
+    def test_rebuild_preserves_ai_tooling_and_selected_projects(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        self.assertEqual(html.count('id="ai-tooling"'), 1)
+        section = html.split('id="ai-tooling"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('OpenAI · Codex · ChatGPT · Dot', section)
+        for repo in ('idempotent-data-engineering', 'signaldesk-acquisition-intelligence',
+                     'capital-markets-research-desk', 'aegis-analyst'):
+            with self.subTest(repo=repo):
+                self.assertIn(f'href="https://github.com/TAM-DS/{repo}"', section)
+        self.assertIn("Let's discuss the business problem.", html)
+        self.assertNotIn("I'm looking for forward-deployed", html)
+
+    def test_bingebook_dashboard_is_available_from_both_entry_points(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        data = (ROOT / 'projects.js').read_text(encoding='utf-8')
+        projects = json.loads(data.split('=', 1)[1].strip().rstrip(';'))
+        book = next(p for p in projects if p['id'] == 'bingebook')
+        self.assertEqual(book['evidence'], 'https://tam-ds.github.io/bingebook/')
+        card = html.split('<h3>BingeBook</h3>', 1)[1].split('</article>', 1)[0]
+        for url in (book['evidence'], book['repo']):
+            self.assertIn(f'href="{url}"', card)
