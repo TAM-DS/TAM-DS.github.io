@@ -14,11 +14,14 @@ class SiteTests(unittest.TestCase):
         self.assertEqual(len(headings), len(set(headings)))
         entries = re.findall(r'^- \[[^\]]+\]\((https://github\.com/TAM-DS/[^)#]+)\)', text, re.M)
         self.assertEqual(len(entries), len(set(entries)), 'a repository is listed twice')
-        self.assertIn('build for the 1%', text)
+        self.assertIn('> Build for the 1%. Every number has to reconcile.', text)
 
     def test_homepage_uses_canonical_message_and_demo(self):
         html = (ROOT/'index.html').read_text()
-        self.assertIn('Understand the workflow.<br><em>Then build the AI.</em>', html)
+        self.assertIn('<h1>Build for the 1%.<br><em>Every number has to reconcile.</em></h1>', html)
+        for name in ('README.md', 'demo.html'):
+            with self.subTest(name=name):
+                self.assertIn('Build for the 1%. Every number has to reconcile.', (ROOT / name).read_text(encoding='utf-8'))
         self.assertNotIn('Build the intelligence.', html)
         self.assertIn('href="demo.html"', html)
         self.assertNotIn('{{ASSET_VERSION}}', html)

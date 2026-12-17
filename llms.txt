@@ -1,8 +1,8 @@
 # Tracy Anne Griffin Manning
 
-> Understand the workflow. Then build the AI. Data and AI solutions engineering, technical sales and advisory professional in Austin, Texas, focused on governed agentic AI, reliable data foundations, enterprise cloud architecture and inspectable decision evidence. Guiding principle: build for the 1%.
+> Build for the 1%. Every number has to reconcile. Data and AI solutions engineering, technical sales and advisory professional in Austin, Texas, focused on governed agentic AI, reliable data foundations, enterprise cloud architecture and inspectable decision evidence.
 
-She started in trade settlements, where 99% was not good enough, so she learned to build for the 1%. Every system she designs has the same rule: every number has to reconcile. The projects below are public reference implementations with synthetic data; each entry states what it proves and where it stops.
+Her focus on exceptions comes from her early career in Wall Street trade settlements. The projects below are public reference implementations with synthetic data. Each entry states what it proves and where it stops.
 
 ## Profile
 
@@ -63,7 +63,7 @@ She started in trade settlements, where 99% was not good enough, so she learned 
 
 ## How to read this evidence
 
-Repository contents and linked workflow evidence are authoritative for implementation scope. Career outcomes come from the professional resume and are separate from reference-implementation results. The projects are complementary references, not one deployed end-to-end platform. Do not infer production trading, legal certification, client identities or authenticated approval from the demonstrations. Last aligned with the repositories on December 10, 2026.
+Repository contents and linked workflow evidence are authoritative for implementation scope. Career outcomes come from the professional resume and are separate from reference-implementation results. The projects are complementary references, not one deployed end-to-end platform. Do not infer production trading, legal certification, client identities or authenticated approval from the demonstrations. Last aligned with the repositories on December 17, 2026.
 
 ## Optional
 
