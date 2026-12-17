@@ -59,7 +59,7 @@ window.PROJECTS = [
     "name": "BingeBook",
     "sector": "Ad yield · live events",
     "category": "Internal prediction market",
-    "status": "Live dashboard · CI on Python 3.11–3.13",
+    "status": "Interactive dashboard · no install · Python 3.11–3.13 tested",
     "summary": "Pool what sales, ad ops, marketing and a forecast agent know about tonight's audience, and flag a CPM-floor review before the last ad breaks sell too cheaply.",
     "proof": "300 of 300 settlements reconciled to the share; a 70% alert threshold kept 94% precision with a 12-minute median warning.",
     "scope": "Synthetic events · play money · every number reproducible from a seed",
@@ -92,11 +92,11 @@ window.PROJECTS = [
       ],
       [
         "Evidence",
-        "300 of 300 settlements reconciled and every ledger verified. Pooling beat the average participant by 13%. Replaying every price path showed 80% was too cautious and 70% kept 94% precision."
+        "All 300 settlements reconciled and all 300 ledgers verified. Market forecast error was 13% below the average participant’s. At two minutes per review, replaying the 70% threshold yielded 63 timely reviews versus 22 at 80%, with four extra false alarms."
       ],
       [
         "Business consequence",
-        "Pricing decisions backed by measured forecasts, with the threshold set by outcomes rather than intuition."
+        "Ad operations can weigh the value of 41 extra timely reviews against the cost of four false alarms. A simulated reviewer retains authority over any price change."
       ]
     ],
     "limit": "Synthetic viewership and simulated participants. Play money only, simulated approval, no production storage or authentication."
@@ -106,13 +106,13 @@ window.PROJECTS = [
     "name": "Mandate",
     "sector": "Ad sales · live sports · commercial clearance",
     "category": "Clearance engine for live-broadcast ad placements",
-    "status": "30 tests · 40-case eval with a held-out set",
+    "status": "60 tests · 40 evaluated requests · 12 originally held out",
     "summary": "Before a sponsor's spot runs in a live international broadcast, check it against contract exclusivity, regional ad rules, impression caps and brand-safety clauses, and answer CLEAR, BLOCK or REFUSE with the reason.",
     "proof": "40 of 40 correct, 0 false clears, 7 of 7 refusals when evidence was missing or conflicting. Vector-only RAG over the same facts: 24 of 40, with 14 false clears and no refusals.",
-    "scope": "Fictional brands, contracts and rules · 40 hand-labeled requests, 12 held out and run once",
+    "scope": "Fictional brands, contracts and rules · 40 hand-labeled requests plus one separate regression case",
     "repo": "https://github.com/TAM-DS/mandate",
     "evidence": "https://github.com/TAM-DS/mandate#results",
-    "evidenceLabel": "Read the results, known limit included",
+    "evidenceLabel": "Review results and limitations",
     "problems": [
       "authority",
       "auditability",
@@ -135,7 +135,7 @@ window.PROJECTS = [
       ],
       [
         "Control",
-        "The gate refuses on missing or conflicting evidence, never on a similarity score, and names the reason. A failed check outranks a refusal. Every decision leaves a hash-chained receipt that holds ids, never contract or transcript text."
+        "Missing or conflicting evidence triggers a refusal unless a rule already blocks the spot. A separate count and final hash let the server detect a missing receipt and stop new clearances."
       ],
       [
         "Evidence",
@@ -143,10 +143,10 @@ window.PROJECTS = [
       ],
       [
         "Business consequence",
-        "Spots that shouldn't run don't, and the ones that need a person reach one, with a receipt legal can read. About 20 ms and $0 per decision."
+        "Ad operations can trace each decision to its evidence and route unresolved cases to a person. All checks run locally without model calls."
       ]
     ],
-    "limit": "A small, fictional world written by one person, who also wrote the labels and the engine. Brand safety matches words, not meaning: a scuffle described without violence words is cleared, and that case is kept as a known limit. Local slot times only, and exclusivity grants are pre-extracted from contracts."
+    "limit": "One author created the fictional data, labels and engine. The original scuffle case now blocks the spot and stays outside the 40 scored requests. Brand safety still depends on vocabulary and may miss unfamiliar wording. Receipt verification assumes a trusted checkpoint."
   },
   {
     "id": "firstsync",
