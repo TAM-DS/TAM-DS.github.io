@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import hashlib
 
-LLMS_DATE = 'December 10, 2026'
+LLMS_DATE = 'December 17, 2026'
 ROOT = Path(__file__).parent
 ASSET_VERSION = hashlib.sha256(b''.join(
     ROOT.joinpath(name).read_bytes()
@@ -68,7 +68,7 @@ approach = '''<main id="main"><div class="wrap approach-lead"><div><span class="
 
 evidence = evidence.replace('<noscript><div class="js-fallback">', '<noscript><div class="js-fallback">Featured repositories: ' + ', '.join('<a class="text-link" href="' + p['repo'] + '">' + p['name'] + '</a>' for p in PROJECTS[:10]) + '. ' )
 
-page('index.html', 'Tracy Anne Griffin Manning | Data & AI Solutions Engineering', 'Understand the workflow. Then build the AI. Business judgment, governed systems, and inspectable evidence from Tracy Anne Griffin Manning, data and AI solutions engineering, technical sales and advisory professional in Austin, Texas.', 'home', home)
+page('index.html', 'Tracy Anne Griffin Manning | Data & AI Solutions Engineering', 'Build for the 1%. Every number has to reconcile. Business judgment, governed systems, and inspectable evidence from Tracy Anne Griffin Manning, data and AI solutions engineering, technical sales and advisory professional in Austin, Texas.', 'home', home)
 page('evidence.html', 'Selected Evidence | Tracy Anne Griffin Manning', 'Explore the current project selection by business problem or capability, with architecture decisions, controls, trade-offs, and inspectable evidence.', 'evidence', evidence, '<script src="projects.js" defer></script><script src="explorer.js" defer></script>')
 page('approach.html', 'Architecture & AI Governance | Tracy Anne Griffin Manning', 'How Tracy Anne Griffin Manning designs human authority, current evidence, verified execution, and business accountability into AI systems.', 'approach', approach)
 ROOT.joinpath('robots.txt').write_text('User-agent: *\nAllow: /\n')
@@ -100,9 +100,9 @@ more = ''.join(llms_entry(p) for p in PROJECTS[10:])
 
 ROOT.joinpath('llms.txt').write_text(f"""# Tracy Anne Griffin Manning
 
-> Understand the workflow. Then build the AI. Data and AI solutions engineering, technical sales and advisory professional in Austin, Texas, focused on governed agentic AI, reliable data foundations, enterprise cloud architecture and inspectable decision evidence. Guiding principle: build for the 1%.
+> Build for the 1%. Every number has to reconcile. Data and AI solutions engineering, technical sales and advisory professional in Austin, Texas, focused on governed agentic AI, reliable data foundations, enterprise cloud architecture and inspectable decision evidence.
 
-She started in trade settlements, where 99% was not good enough, so she learned to build for the 1%. Every system she designs has the same rule: every number has to reconcile. The projects below are public reference implementations with synthetic data; each entry states what it proves and where it stops.
+Her focus on exceptions comes from her early career in Wall Street trade settlements. The projects below are public reference implementations with synthetic data. Each entry states what it proves and where it stops.
 
 ## Profile
 

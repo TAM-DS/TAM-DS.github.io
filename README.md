@@ -2,7 +2,7 @@
 
 Public portfolio: https://tam-ds.github.io/
 
-**Understand the workflow. Then build the AI.**
+**Build for the 1%. Every number has to reconcile.**
 
 Try the [interactive BALLAST walkthrough](https://tam-ds.github.io/demo.html). It replays four synthetic scenarios exported by the actual Python engine. No credentials are required. It is a static browser demonstration, not a hosted Python backend or live operational system.
 
