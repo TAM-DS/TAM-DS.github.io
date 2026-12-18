@@ -297,6 +297,60 @@ window.PROJECTS = [
     "limit": "Only integrated calls are governed; this is not an OS sandbox. Model spend bounds require accurate prices and provider-enforced request bounds. The offline demo model and approvals are scripted. Destination idempotency is required for exactly-once business effects; external anchors are needed for tail-truncation detection."
   },
   {
+    "id": "cordon",
+    "name": "Cordon",
+    "sector": "AI security & incident response",
+    "category": "Autonomous containment for hijacked agents",
+    "status": "Synthetic reference implementation",
+    "summary": "When an AI agent is hijacked, decide who may stop it and how fast: five agents investigate, a deterministic gate decides.",
+    "proof": "11 / 11 required actions and 0 false containments across five offline scenarios, against 6 / 11 and 3 false for a single SIEM threshold rule; 34 tests in CI.",
+    "scope": "Synthetic telemetry · simulated estate · offline and live Claude modes",
+    "repo": "https://github.com/TAM-DS/cordon",
+    "evidence": "https://github.com/TAM-DS/cordon#what-stops-it-from-going-wrong",
+    "evidenceLabel": "Inspect the containment controls",
+    "problems": [
+      "authority",
+      "auditability",
+      "resilience"
+    ],
+    "capabilities": [
+      "governance",
+      "reliability"
+    ],
+    "stack": "Python · Claude Messages API tool loop · Haiku / Sonnet / Opus 5.5 · HMAC ledger · zero runtime dependencies",
+    "brief": [
+      [
+        "Pain point",
+        "A hijacked agent acts at machine speed with real credentials; waiting for a human to notice is too slow, and letting a model contain on its own is too risky."
+      ],
+      [
+        "Architecture decision",
+        "Triage, then forensics, identity and deception agents in parallel, then a lead, coordinating through a blackboard of cited findings. A deterministic policy gate, not a model, decides every action."
+      ],
+      [
+        "Trade-off",
+        "Reversible actions contain immediately but expire in 30 minutes unless confirmed; host isolation and account disablement wait for two named approvers, trading speed for safety where mistakes are costly."
+      ],
+      [
+        "Failure / risk",
+        "Instructions hidden in telemetry, hallucinated evidence, an agent or API failing mid-incident, and over-reaction to loud but legitimate activity."
+      ],
+      [
+        "Control",
+        "Untrusted text is redacted and enveloped and can never justify an action alone; citations must exist; forbidden actions are always denied; failed live agents fall back to the offline brain; every step is hash-chained and signed."
+      ],
+      [
+        "Evidence",
+        "The offline demo runs five scenarios with no API key, including a decoy and a ticket that tells Cordon to delete its own logs. Tampering with one ledger entry fails verification."
+      ],
+      [
+        "Business consequence",
+        "Contain a compromised agent in seconds without handing irreversible authority to a model, and leave a record an auditor can verify."
+      ]
+    ],
+    "limit": "Synthetic telemetry and a simulated estate. The offline brain's rules were written alongside the scenarios, so its score shows the harness works, not judgment. Live Claude results are not yet published. Demo reviewer approvals are simulated."
+  },
+  {
     "id": "deadbolt",
     "name": "DeadBolt",
     "sector": "Developer security & AI agents",
