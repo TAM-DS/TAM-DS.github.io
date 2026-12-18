@@ -406,57 +406,6 @@ window.PROJECTS = [
     "limit": "All projects and economics are synthetic; research roles are scripted. The keyless static demo retains unauthenticated browser-local review. Optional local governed mode uses separate reviewer keys and server revisions to authorize exact research-document release. No investment or trading authority, enterprise SSO or production deployment is claimed."
   },
   {
-    "id": "penumbra",
-    "name": "Penumbra",
-    "sector": "AI security & counterintelligence",
-    "category": "Governed security investigations",
-    "status": "Synthetic reference implementation",
-    "summary": "Investigate connected threats while keeping the defending agent within explicit authority boundaries.",
-    "proof": "Red-team containment tests, evidence-linked findings and Ed25519-signed audit verification.",
-    "scope": "Synthetic telemetry · simulated containment",
-    "repo": "https://github.com/TAM-DS/penumbra",
-    "evidence": "https://github.com/TAM-DS/penumbra/blob/main/docs/THREAT_MODEL.md",
-    "evidenceLabel": "Inspect the threat model",
-    "problems": [
-      "authority",
-      "auditability",
-      "operations"
-    ],
-    "capabilities": [
-      "governance",
-      "decisions",
-      "experience"
-    ],
-    "stack": "Python · FastAPI · Claude (optional) · Ed25519 · OPA adapter",
-    "brief": [
-      [
-        "Pain point",
-        "Security agents read hostile content while operating near powerful containment tools. The defender can become an attack target."
-      ],
-      [
-        "Architecture decision",
-        "Separate telemetry, temporal evidence, specialist investigators, guardrails and the operator interface across five layers."
-      ],
-      [
-        "Trade-off",
-        "A deterministic, keyless scenario makes controls reproducible; live telemetry and authenticated approvers require further integration."
-      ],
-      [
-        "Control",
-        "Quarantine untrusted text, scope tools, check policy at proposal and execution, require human review, and sign the audit chain."
-      ],
-      [
-        "Evidence",
-        "Operation Low Tide uses synthetic telemetry. Red-team mode simulates a hijacked investigator attempting prohibited actions; tests exercise scope and policy denials, approval rules and audit tampering."
-      ],
-      [
-        "Business consequence",
-        "Make investigation findings and proposed containment reviewable, including the simulated impact on business operations."
-      ]
-    ],
-    "limit": "Synthetic reference implementation, not a production security service. OSINT and containment are simulated. The demo server has no authentication; UI-selected approver identities are not SSO-bound. Rule-based injection detection is incomplete. Claude tests use a fake client, not live-model validation."
-  },
-  {
     "id": "signaldesk-acquisition-intelligence",
     "name": "SignalDesk",
     "sector": "Commercial AI & CRM",
