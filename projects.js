@@ -297,6 +297,60 @@ window.PROJECTS = [
     "limit": "Only integrated calls are governed; this is not an OS sandbox. Model spend bounds require accurate prices and provider-enforced request bounds. The offline demo model and approvals are scripted. Destination idempotency is required for exactly-once business effects; external anchors are needed for tail-truncation detection."
   },
   {
+    "id": "clearline",
+    "name": "Clearline",
+    "sector": "Financial services & governed retrieval",
+    "category": "Advisor knowledge layer with per-advisor access",
+    "status": "Synthetic reference implementation of a delivered client build",
+    "summary": "Turn advisors' texts, voicemails and documents into cited pre-call briefs without exposing one client's records to another advisor.",
+    "proof": "0 records from other advisors' clients and 0 personal data in the index, against 9 and 5 for a naive single index, with the same 15 / 15 expected records found; 21 tests in CI.",
+    "scope": "Synthetic advisors, clients, texts and voicemails · offline stand-ins for the models",
+    "repo": "https://github.com/TAM-DS/clearline",
+    "evidence": "https://github.com/TAM-DS/clearline#results",
+    "evidenceLabel": "Inspect governed vs. naive",
+    "problems": [
+      "authority",
+      "auditability",
+      "delivery"
+    ],
+    "capabilities": [
+      "governance",
+      "decisions"
+    ],
+    "stack": "Python · pre-filtered vector retrieval (Pinecone in production) · AWS ingestion, GCP orchestration · OpenAI extraction, Claude synthesis · zero runtime dependencies",
+    "brief": [
+      [
+        "Pain point",
+        "Client context sat in text threads, voicemails and approved documents no one could search, so advisors spent hours preparing for calls and missed follow-ups."
+      ],
+      [
+        "Architecture decision",
+        "Legal approves each record before ingestion, personal data is scrubbed before embedding, records are tagged by client, advisor and compliance tier, and retrieval is filtered by the advisor's entitlements before anything is scored."
+      ],
+      [
+        "Trade-off",
+        "A smaller corpus, limited to what legal approved, in exchange for a system holding only what the firm is willing to defend. Fast extraction and long-context drafting go to different models."
+      ],
+      [
+        "Failure / risk",
+        "One advisor seeing another's clients, personal data inside embeddings, garbled voicemail transcripts, prompt injection in a client text, and drafts that state things no record supports."
+      ],
+      [
+        "Control",
+        "Default-deny ingestion, a transcript-confidence threshold, an entitlement filter built from the advisor's client list rather than the question, citations checked against retrieved records, and no send step: only the advisor can approve a brief."
+      ],
+      [
+        "Evidence",
+        "The offline demo shows a legal exclusion, a dropped voicemail, five redactions, a flagged injection, a refused cross-client request and a restricted record visible only to compliance. The eval compares it with a naive single index."
+      ],
+      [
+        "Business consequence",
+        "Advisors prepare for calls from one cited brief, and compliance can see exactly what the system holds and who retrieved what."
+      ]
+    ],
+    "limit": "Synthetic data, 22 records. Retrieval and models are offline stand-ins, so the eval shows the controls work, not retrieval quality at a firm's scale. It rebuilds the architecture of a client engagement and contains none of that client's code or data."
+  },
+  {
     "id": "cordon",
     "name": "Cordon",
     "sector": "AI security & incident response",
