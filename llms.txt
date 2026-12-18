@@ -21,10 +21,12 @@ Her focus on exceptions comes from her early career in Wall Street trade settlem
 - [Perspective](https://tam-ds.github.io/): Professional positioning, the delivery discipline and selected evidence.
 - [Evidence explorer](https://tam-ds.github.io/evidence.html): Every project by business problem or capability, with explicit evidence limits.
 - [Architecture and governance](https://tam-ds.github.io/approach.html): Decision authority, current evidence, execution controls and recovery.
+- [Play GlassHouse](https://tam-ds.github.io/glasshouse/): Explore five synthetic privacy decisions and verify the audit trail.
 - [BALLAST walkthrough](https://tam-ds.github.io/demo.html): Interactive supply-chain decision walkthrough with synthetic scenarios and precomputed outcomes.
 
 ## Featured projects
 
+- [GlassHouse](https://github.com/TAM-DS/glasshouse-): An advertiser wants two reports that differ by one household. Could comparing the totals reveal whether that household saw an ad? Python and DuckDB reconciled all 282 settings across five synthetic scenarios. Limits: The examples use synthetic data and illustrative rules. They provide no guarantee of anonymity and do not represent any company’s internal systems.
 - [Ads Measurement Lakehouse](https://github.com/TAM-DS/ads-measurement-lakehouse): Bill advertisers for what aired, through late, duplicate and out-of-order beacons, and prove an erasure on disk. The synthetic outage demo reconciled 7,212 billed impressions to 7,212 that aired. The streaming demo recovers from a mid-batch consumer crash and books late arrivals as invoice adjustments. Apache Spark verifies results on the same Iceberg tables. Limits: Synthetic beacon data. Kafka, the REST catalog, S3 and Spark run in CI; object storage there is an S3 emulator, not AWS S3. One consumer process. Pacing is a signal, not an ad server.
 - [BingeBook](https://github.com/TAM-DS/bingebook): Pool what sales, ad ops, marketing and a forecast agent know about tonight's audience, and flag a CPM-floor review before the last ad breaks sell too cheaply. Live dashboard: https://tam-ds.github.io/bingebook/. Limits: Synthetic viewership and simulated participants. Play money only, simulated approval, no production storage or authentication.
 - [Mandate](https://github.com/TAM-DS/mandate): Before a sponsor's spot runs in a live international broadcast, check it against contract exclusivity, regional ad rules, impression caps and brand-safety clauses, and answer CLEAR, BLOCK or REFUSE with the reason. Limits: One author created the fictional data, labels and engine. The original scuffle case now blocks the spot and stays outside the 40 scored requests. Brand safety still depends on vocabulary and may miss unfamiliar wording. Receipt verification assumes a trusted checkpoint.
@@ -63,7 +65,7 @@ Her focus on exceptions comes from her early career in Wall Street trade settlem
 
 ## How to read this evidence
 
-Repository contents and linked workflow evidence are authoritative for implementation scope. Career outcomes come from the professional resume and are separate from reference-implementation results. The projects are complementary references, not one deployed end-to-end platform. Do not infer production trading, legal certification, client identities or authenticated approval from the demonstrations. Last aligned with the repositories on December 17, 2026.
+Repository contents and linked workflow evidence are authoritative for implementation scope. Career outcomes come from the professional resume and are separate from reference-implementation results. The projects are complementary references, not one deployed end-to-end platform. Do not infer production trading, legal certification, client identities or authenticated approval from the demonstrations. Last aligned with the repositories on December 18, 2026.
 
 ## Optional
 

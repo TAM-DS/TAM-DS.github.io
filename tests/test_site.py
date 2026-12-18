@@ -71,3 +71,28 @@ class SiteTests(unittest.TestCase):
         card = html.split('<h3>BingeBook</h3>', 1)[1].split('</article>', 1)[0]
         for url in (book['evidence'], book['repo']):
             self.assertIn(f'href="{url}"', card)
+
+    def test_glasshouse_is_playable_from_homepage_and_evidence(self):
+        html = (ROOT / 'index.html').read_text(encoding='utf-8')
+        hero = html.split('<section class="h-hero">', 1)[1].split('</section>', 1)[0]
+        tools = html.split('id="ai-tooling"', 1)[1].split('</section>', 1)[0]
+        self.assertIn('Click to play GlassHouse', hero)
+        self.assertIn('href="glasshouse/"', hero)
+        self.assertNotIn('firstsync/', hero)
+        self.assertIn('href="firstsync/"', html)
+        self.assertLess(tools.index('id="glasshouse"'), tools.index('class="h-cards"'))
+        self.assertIn('href="glasshouse/"', tools)
+        self.assertIn('href="evidence.html#glasshouse"', tools)
+        for asset in ['index.html', 'mark.svg', 'engine.js', 'audit.js', 'app.js', 'lab.css']:
+            self.assertTrue((ROOT / 'glasshouse' / asset).is_file(), asset)
+        data = (ROOT / 'projects.js').read_text(encoding='utf-8')
+        projects = json.loads(data.split('=', 1)[1].strip().rstrip(';'))
+        self.assertEqual(len(projects), len({p['id'] for p in projects}))
+        self.assertIn(f'Explore {len(projects)} projects', html)
+        lab = next(p for p in projects if p['id'] == 'glasshouse')
+        self.assertEqual(lab['evidence'], 'https://tam-ds.github.io/glasshouse/')
+        self.assertEqual(lab['repo'], 'https://github.com/TAM-DS/glasshouse-')
+        self.assertIn(f'href="{lab["repo"]}"', tools)
+        llms = (ROOT / 'llms.txt').read_text(encoding='utf-8')
+        self.assertIn(lab['repo'], llms.split('## Optional')[0])
+        self.assertIn(lab['evidence'], llms)
