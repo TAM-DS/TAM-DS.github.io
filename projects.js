@@ -1,5 +1,60 @@
 window.PROJECTS = [
   {
+    "id": "glasshouse",
+    "name": "GlassHouse",
+    "sector": "Privacy engineering · ad measurement",
+    "category": "Interactive disclosure simulator",
+    "status": "Play in your browser · no installation",
+    "summary": "An advertiser wants two reports that differ by one household. Could comparing the totals reveal whether that household saw an ad?",
+    "proof": "Python and DuckDB independently reconciled all 282 settings across five scenarios, including 141 with protections switched off.",
+    "scope": "Synthetic data · simulated decisions · downloadable audit receipts",
+    "repo": "https://github.com/TAM-DS/glasshouse-",
+    "evidence": "https://tam-ds.github.io/glasshouse/",
+    "evidenceLabel": "Play GlassHouse",
+    "problems": [
+      "auditability",
+      "authority",
+      "delivery"
+    ],
+    "capabilities": [
+      "governance",
+      "decisions",
+      "experience"
+    ],
+    "stack": "JavaScript · Web Crypto · Node.js · Python · DuckDB · Playwright",
+    "brief": [
+      [
+        "Pain point",
+        "Two campaign reports can reveal something about an individual even when neither report includes names. The recipient may know who was excluded."
+      ],
+      [
+        "Architecture decision",
+        "A browser-based simulator compares the requested data with the permitted response. Try overlapping reports, AI assistant permissions, advertiser isolation, deletion requests and exports."
+      ],
+      [
+        "Trade-off",
+        "The simulator uses a fixed synthetic audience and a known set of previous reports. That makes each decision reproducible and keeps the demo independent of live customer systems."
+      ],
+      [
+        "Failure / risk",
+        "An earlier report can change a release decision. Two large groups of 110 and 109 households can differ by a single known household."
+      ],
+      [
+        "Control",
+        "Check the distinct groups created by the releases. In this example, withhold a new report if any group has fewer than ten households. Hold requests for review when history is missing."
+      ],
+      [
+        "Evidence",
+        "The independent check matched 41 releases, 9 restricted responses, 44 blocks and 47 reviews with controls on. Another 141 cases simulated bypasses. Saved audit receipts can be replayed and checked against a trusted final SHA-256 digest."
+      ],
+      [
+        "Business consequence",
+        "An analyst can explain why a report was withheld and test an alternative before sharing it with an advertiser."
+      ]
+    ],
+    "limit": "The examples use synthetic data and illustrative rules. They provide no guarantee of anonymity and do not represent any company’s internal systems."
+  },
+  {
     "id": "ads-measurement-lakehouse",
     "name": "Ads Measurement Lakehouse",
     "sector": "Data engineering · ad-supported streaming",
