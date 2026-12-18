@@ -202,7 +202,7 @@ window.PROJECTS = [
     "category": "MCP sub-task router",
     "status": "80 offline tests · two live runs on a laptop",
     "summary": "Hand routine coding subtasks to a free local model, keep hard ones with the frontier agent, and return only output that passes static checks.",
-    "proof": "Routing rules: 92% correct vs. a 40% size-only baseline. Live on qwen2.5-coder:7b: 23 of 28 local outputs passed, all 5 rejections justified, about 2 seconds each at $0 API spend.",
+    "proof": "Routing rules: 95% correct vs. a 40% size-only baseline. Live on qwen2.5-coder:7b: 23 of 28 local outputs passed, all 5 rejections justified, about 2 seconds each at $0 API spend.",
     "scope": "Hand-labeled eval set · every live output reviewed by hand",
     "repo": "https://github.com/TAM-DS/arbiter-MCP",
     "evidence": "https://github.com/TAM-DS/arbiter-MCP#results",
