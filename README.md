@@ -1,5 +1,4 @@
-# Tracy Anne Griffin Manning — Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance | AWS · GCP · Databricks | Governed Agentic AI
-
+# Tracy Anne Griffin Manning — Data & AI Solutions Engineer | Pre-Sales & Advisory | Enterprise Delivery & Governance | AWS · GCP · Databricks | AI Ambition → Reconciled, Auditable Systems
 Public portfolio: https://tam-ds.github.io/
 
 **Build for the 1%. Every number has to reconcile.**
