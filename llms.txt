@@ -1,15 +1,15 @@
 # Tracy Anne Griffin Manning
 
-> Build for the 1%. Every number has to reconcile. Data and AI solutions engineering, technical sales and advisory professional in Austin, Texas, focused on governed agentic AI, reliable data foundations, enterprise cloud architecture and inspectable decision evidence.
+> Build for the 1%. Every number has to reconcile. Tracy Manning is a Data and AI Solutions Engineer in Austin, Texas. Explore her work in technical pre-sales, AI governance and ad measurement.
 
-Her focus on exceptions comes from her early career in Wall Street trade settlements. The projects below are public reference implementations with synthetic data. Each entry states what it proves and where it stops.
+Tracy Anne Griffin Manning began in Wall Street trade settlements. In technical sales and advisory work, she helps clients evaluate AI systems, trace decisions back to data and define when a person must approve an action. The projects below are public reference implementations with synthetic data. Each entry states what it proves and where it stops.
 
 ## Profile
 
 - Name: Tracy Anne Griffin Manning; professional short name: Tracy Manning.
 - Focus: Data & AI Solutions Engineering | Technical Sales & Advisory | Enterprise Delivery & Governance | AWS · GCP · Databricks | Governed Agentic AI.
 - Current practice: Founder, Apex AI|ML Engineering LLC. Enterprise engagement details remain confidential.
-- Career (from the professional resume): Lehman Brothers, promoted from junior to senior settlement trader within six months with 99% settlement success; MassMutual, three promotions in five years from sales to investment analyst to consultant, working in the Office of the CIO, coordinating 200+ senior contributors and cutting manual reporting by 30%; co-founder, Minotaur Consulting, leading a team of 7, with $1.2M+ in annual cloud savings and a 65% gain in client process efficiency. Harvard University alumna.
+- Career (from the professional resume): Lehman Brothers, promoted from junior to senior settlement trader within six months and resolved 99% of high-stakes problem trades; MassMutual, three promotions in five years from sales to investment analyst to consultant, working in the Office of the CIO, coordinating 200+ senior contributors and cutting manual reporting by 30%; co-founder, Minotaur Consulting, leading a team of 7, with $1.2M+ in annual cloud savings and a 65% gain in client process efficiency. Supported enterprise analytics platforms serving 10,000+ daily active users on AWS and GCP. Harvard University alumna.
 - Data engineering: SQL, Python, DuckDB, Apache Spark (PySpark), Apache Iceberg, Apache Kafka and Databricks.
 - Cloud and delivery: AWS, GCP, Terraform, IAM, GitHub OIDC, Docker, Linux and CI/CD.
 - AI development: Claude Code, the Claude Agent SDK and MCP; OpenAI APIs and Agents SDK; OpenAI Codex.
@@ -26,7 +26,7 @@ Her focus on exceptions comes from her early career in Wall Street trade settlem
 
 ## Featured projects
 
-- [GlassHouse](https://github.com/TAM-DS/glasshouse-): An advertiser wants two reports that differ by one household. Could comparing the totals reveal whether that household saw an ad? Python and DuckDB reconciled all 282 settings across five synthetic scenarios. Limits: The examples use synthetic data and illustrative rules. They provide no guarantee of anonymity and do not represent any company’s internal systems.
+- [GlassHouse](https://github.com/TAM-DS/glasshouse): An advertiser wants two reports that differ by one household. Could comparing the totals reveal whether that household saw an ad? Python and DuckDB reconciled all 282 settings across five synthetic scenarios. Limits: The examples use synthetic data and illustrative rules. They provide no guarantee of anonymity and do not represent any company’s internal systems.
 - [Ads Measurement Lakehouse](https://github.com/TAM-DS/ads-measurement-lakehouse): Bill advertisers for what aired, through late, duplicate and out-of-order beacons, and prove an erasure on disk. The synthetic outage demo reconciled 7,212 billed impressions to 7,212 that aired. The streaming demo recovers from a mid-batch consumer crash and books late arrivals as invoice adjustments. Apache Spark verifies results on the same Iceberg tables. Limits: Synthetic beacon data. Kafka, the REST catalog, S3 and Spark run in CI; object storage there is an S3 emulator, not AWS S3. One consumer process. Pacing is a signal, not an ad server.
 - [BingeBook](https://github.com/TAM-DS/bingebook): Pool what sales, ad ops, marketing and a forecast agent know about tonight's audience, and flag a CPM-floor review before the last ad breaks sell too cheaply. Live dashboard: https://tam-ds.github.io/bingebook/. Limits: Synthetic viewership and simulated participants. Play money only, simulated approval, no production storage or authentication.
 - [Mandate](https://github.com/TAM-DS/mandate): Before a sponsor's spot runs in a live international broadcast, check it against contract exclusivity, regional ad rules, impression caps and brand-safety clauses, and answer CLEAR, BLOCK or REFUSE with the reason. Limits: One author created the fictional data, labels and engine. The original scuffle case now blocks the spot and stays outside the 40 scored requests. Brand safety still depends on vocabulary and may miss unfamiliar wording. Receipt verification assumes a trusted checkpoint.
