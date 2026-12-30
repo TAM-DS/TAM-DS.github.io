@@ -8,7 +8,7 @@ window.PROJECTS = [
     "summary": "An advertiser wants two reports that differ by one household. Could comparing the totals reveal whether that household saw an ad?",
     "proof": "Python and DuckDB independently reconciled all 282 settings across five scenarios, including 141 with protections switched off.",
     "scope": "Synthetic data · simulated decisions · downloadable audit receipts",
-    "repo": "https://github.com/TAM-DS/glasshouse-",
+    "repo": "https://github.com/TAM-DS/glasshouse",
     "evidence": "https://tam-ds.github.io/glasshouse/",
     "evidenceLabel": "Play GlassHouse",
     "problems": [

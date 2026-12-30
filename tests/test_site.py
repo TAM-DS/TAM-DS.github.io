@@ -91,8 +91,40 @@ class SiteTests(unittest.TestCase):
         self.assertIn(f'Explore {len(projects)} projects', html)
         lab = next(p for p in projects if p['id'] == 'glasshouse')
         self.assertEqual(lab['evidence'], 'https://tam-ds.github.io/glasshouse/')
-        self.assertEqual(lab['repo'], 'https://github.com/TAM-DS/glasshouse-')
+        self.assertEqual(lab['repo'], 'https://github.com/TAM-DS/glasshouse')
         self.assertIn(f'href="{lab["repo"]}"', tools)
         llms = (ROOT / 'llms.txt').read_text(encoding='utf-8')
         self.assertIn(lab['repo'], llms.split('## Optional')[0])
         self.assertIn(lab['evidence'], llms)
+
+    def test_sitemap_matches_canonical_pages(self):
+        from xml.etree import ElementTree
+        origin = 'https://tam-ds.github.io/'
+        robots = (ROOT/'robots.txt').read_text()
+        self.assertIn('User-agent: *\nAllow: /', robots)
+        self.assertIn('Sitemap: ' + origin + 'sitemap.xml', robots)
+        urls = ElementTree.parse(ROOT/'sitemap.xml').findall(
+            's:url/s:loc', {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'})
+        routes = ['', 'approach.html', 'evidence.html', 'demo.html', 'glasshouse/']
+        self.assertCountEqual([el.text for el in urls], [origin + route for route in routes])
+        for route in routes:
+            file = route + 'index.html' if not route or route.endswith('/') else route
+            self.assertIn(f'rel="canonical" href="{origin}{route}"', (ROOT/file).read_text())
+
+    def test_profile_and_project_metadata_match_sources(self):
+        import re
+        projects = json.loads((ROOT/'projects.js').read_text().split('=', 1)[1].strip().rstrip(';'))
+        profile = (ROOT/'llms.txt').read_text()
+        self.assertIn('resolved 99% of high-stakes problem trades', profile)
+        self.assertNotIn('99% settlement success', profile)
+        for filename in ('index.html', 'approach.html', 'evidence.html'):
+            html = (ROOT/filename).read_text()
+            self.assertNotIn('{{', html)
+            person = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html)[1])
+            self.assertTrue(profile.startswith('# ' + person['name'] + '\n'))
+            self.assertIn(person['description'], profile)
+            self.assertEqual([item['codeRepository'] for item in person['subjectOf']],
+                             [p['repo'] for p in projects[:11]])
+            for item in person['subjectOf']:
+                self.assertIn(item['codeRepository'], profile)
+                self.assertTrue(item['description'])
