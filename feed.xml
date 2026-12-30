@@ -5,6 +5,13 @@
     <link>https://tam-ds.github.io/insights.html</link>
     <description>Engineering case studies in data, AI and governance.</description>
     <item>
+      <title>Two AI agents. One ad slot. One expensive mistake.</title>
+      <link>https://tam-ds.github.io/ad-slot.html</link>
+      <guid>https://tam-ds.github.io/ad-slot.html</guid>
+      <description>Race two simulated sales agents for one 30-second ad. Compare double booking with an atomic reservation and audit the value of the extra promise.</description>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>7,212 impressions. Would you approve the invoice?</title>
       <link>https://tam-ds.github.io/ad-impressions.html</link>
       <guid>https://tam-ds.github.io/ad-impressions.html</guid>

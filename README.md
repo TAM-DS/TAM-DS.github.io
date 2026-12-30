@@ -24,3 +24,9 @@ CI performs this build-drift check on every push and pull request. GitHub Pages 
 ## Publishing an Insight
 
 Add an entry to STORIES in build.py, newest first. Use a unique filename, publication date, project ID and full evidence commit SHA. Put the article body in templates/ under the same filename. Run the build and tests above. Commit the sources and generated pages, feed and sitemap together. Update the canonical route test for the new page.
+
+## Ad slot concurrency lab
+
+Build the site, serve the repository with `python -m http.server 8000 --bind 127.0.0.1` and open http://127.0.0.1:8000/ad-slot.html in a browser with IndexedDB enabled. Run the comparison, change the first writer, and repeat. Expect two confirmations vs. one and an excess commitment of one spot price vs. zero. Download the JSON before changing inputs. Data is fictional and local. Each run creates an isolated database and requests deletion when finished.
+
+The independent test uses two SQLite connections and a thread barrier. Run `python -m unittest discover -s tests -p test_reservations.py -v`. The default suite also checks publication metadata. Browser behavior and database tests cover different implementations of the same constraint.

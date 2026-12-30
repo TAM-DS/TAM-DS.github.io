@@ -105,7 +105,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('Sitemap: ' + origin + 'sitemap.xml', robots)
         urls = ElementTree.parse(ROOT/'sitemap.xml').findall(
             's:url/s:loc', {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'})
-        routes = ['', 'approach.html', 'evidence.html', 'demo.html', 'glasshouse/', 'insights.html', 'ad-impressions.html']
+        routes = ['', 'approach.html', 'evidence.html', 'demo.html', 'glasshouse/', 'insights.html', 'ad-impressions.html', 'ad-slot.html']
         self.assertCountEqual([el.text for el in urls], [origin + route for route in routes])
         for route in routes:
             file = route + 'index.html' if not route or route.endswith('/') else route
@@ -133,25 +133,38 @@ class SiteTests(unittest.TestCase):
         import re
         from xml.etree import ElementTree as ET
         feed = ET.parse(ROOT / 'feed.xml')
-        item = feed.find('channel/item')
-        url = 'https://tam-ds.github.io/ad-impressions.html'
-        self.assertEqual(item.findtext('link'), url)
-        self.assertEqual(item.findtext('guid'), url)
-        self.assertIn(url, (ROOT / 'llms.txt').read_text())
-        for page in ('index', 'approach', 'evidence', 'insights', 'ad-impressions'):
+        items = feed.findall('channel/item')
+        pages = ['ad-slot', 'ad-impressions']
+        self.assertEqual(len(items), len(pages))
+        for page in ['index', 'approach', 'evidence', 'insights'] + pages:
             html = (ROOT / (page + '.html')).read_text()
             self.assertIn('href="insights.html"', html)
             self.assertIn('type="application/rss+xml"', html)
             self.assertNotIn('{{', html)
             if page in ('insights', 'index'):
-                self.assertIn('href="ad-impressions.html"', html)
-        metadata = [json.loads(s) for s in re.findall(
-            r'<script type="application/ld\+json">(.*?)</script>', html)]
-        article = next(m for m in metadata if m['@type'] == 'TechArticle')
-        self.assertEqual(article['author']['@id'], metadata[0]['@id'])
-        self.assertEqual(article['headline'], item.findtext('title'))
-        self.assertEqual(article['url'], url)
-        self.assertIn(article['citation'], html.split('</head>')[1])
+                for slug in pages:
+                    self.assertIn(f'href="{slug}.html"', html)
+        for slug, item in zip(pages, items):
+            url = 'https://tam-ds.github.io/' + slug + '.html'
+            self.assertEqual(item.findtext('link'), url)
+            self.assertEqual(item.findtext('guid'), url)
+            self.assertIn(url, (ROOT / 'llms.txt').read_text())
+            html = (ROOT / (slug + '.html')).read_text()
+            metadata = [json.loads(s) for s in re.findall(
+                r'<script type="application/ld\+json">(.*?)</script>', html)]
+            article = next(m for m in metadata if m['@type'] == 'TechArticle')
+            self.assertEqual(article['author']['@id'], metadata[0]['@id'])
+            self.assertEqual(article['headline'], item.findtext('title'))
+            self.assertEqual(article['url'], url)
+            self.assertIn(article['citation'], html.split('</head>')[1])
+
+    def test_booking_assets(self):
+        import hashlib
+        html = (ROOT/'ad-slot.html').read_text()
+        for asset in ('ad-slot.css', 'ad-slot.js'):
+            version = hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()[:12]
+            self.assertIn(f'{asset}?v={version}', html)
+        self.assertNotIn('ad-slot.js', (ROOT/'ad-impressions.html').read_text())
 
     def test_invoice_dates_and_totals(self):
         import re

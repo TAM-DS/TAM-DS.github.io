@@ -27,6 +27,7 @@ Tracy Anne Griffin Manning began in Wall Street trade settlements. In technical 
 ## Insights
 
 - [Engineering case studies](https://tam-ds.github.io/insights.html): Technical decisions and reproducible evidence.
+- [Two AI agents. One ad slot. One expensive mistake.](https://tam-ds.github.io/ad-slot.html): Race two simulated sales agents for one 30-second ad. Compare double booking with an atomic reservation and audit the value of the extra promise.
 - [7,212 impressions. Would you approve the invoice?](https://tam-ds.github.io/ad-impressions.html): Two totals agree, but 255 impressions fall on the wrong day. Compare billing rules and see how a streaming pipeline recovers after a crash.
 
 ## Featured projects
