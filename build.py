@@ -102,6 +102,13 @@ page('approach.html', 'Architecture & AI Governance | Tracy Anne Griffin Manning
 # Publication metadata feeds HTML, RSS, sitemap and the plain-text index.
 
 STORIES = [{
+    'file': 'agent-authority.html',
+    'title': 'The model can be probabilistic. The commitment must be deterministic.',
+    'date': date(2026, 12, 30),
+    'summary': 'Finance approved a $250,000 ad credit. Can an AI agent issue $249,999? Test approval scope, spending limits and duplicate requests in your browser.',
+    'source': 'https://github.com/TAM-DS/TAM-DS.github.io',
+    'assets': ['credit.css', 'credit-policy.js', 'credit-ui.js'],
+}, {
     'file': 'ad-slot.html',
     'title': 'Two AI agents. One ad slot. One expensive mistake.',
     'date': date(2026, 12, 30),

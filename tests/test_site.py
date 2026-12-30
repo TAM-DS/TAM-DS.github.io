@@ -105,7 +105,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('Sitemap: ' + origin + 'sitemap.xml', robots)
         urls = ElementTree.parse(ROOT/'sitemap.xml').findall(
             's:url/s:loc', {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'})
-        routes = ['', 'approach.html', 'evidence.html', 'demo.html', 'glasshouse/', 'insights.html', 'ad-impressions.html', 'ad-slot.html']
+        routes = ['', 'approach.html', 'evidence.html', 'demo.html', 'glasshouse/', 'insights.html', 'ad-impressions.html', 'ad-slot.html', 'agent-authority.html']
         self.assertCountEqual([el.text for el in urls], [origin + route for route in routes])
         for route in routes:
             file = route + 'index.html' if not route or route.endswith('/') else route
@@ -134,7 +134,7 @@ class SiteTests(unittest.TestCase):
         from xml.etree import ElementTree as ET
         feed = ET.parse(ROOT / 'feed.xml')
         items = feed.findall('channel/item')
-        pages = ['ad-slot', 'ad-impressions']
+        pages = ['agent-authority', 'ad-slot', 'ad-impressions']
         self.assertEqual(len(items), len(pages))
         for page in ['index', 'approach', 'evidence', 'insights'] + pages:
             html = (ROOT / (page + '.html')).read_text()
@@ -165,6 +165,16 @@ class SiteTests(unittest.TestCase):
             version = hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()[:12]
             self.assertIn(f'{asset}?v={version}', html)
         self.assertNotIn('ad-slot.js', (ROOT/'ad-impressions.html').read_text())
+
+    def test_approval_policy(self):
+        import hashlib
+        import subprocess
+        html = (ROOT/'agent-authority.html').read_text()
+        for asset in ('credit.css', 'credit-policy.js', 'credit-ui.js'):
+            version = hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()[:12]
+            self.assertIn(f'{asset}?v={version}', html)
+        self.assertLess(html.index('credit-policy.js'), html.index('credit-ui.js'))
+        subprocess.run(['node', '--test', 'tests/credit.test.js'], cwd=ROOT, check=True)
 
     def test_invoice_dates_and_totals(self):
         import re

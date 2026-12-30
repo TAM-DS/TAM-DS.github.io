@@ -1,0 +1,39 @@
+.credit{padding-top:32px}
+.credit header{padding-bottom:18px;margin-bottom:22px}
+.credit h1{font-size:clamp(2rem,4.7vw,3.64rem);margin:12px 0 16px}
+.credit .deck{font-size:1.32rem;max-width:760px}
+.credit .byline{margin-top:12px}
+.credit .desk{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:clamp(14px,3vw,32px);font-size:1rem}
+.credit .desk-top,.credit .balance,.credit .actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.credit .desk-top h2{font:600 1.25rem/1.3 Interface,Arial,sans-serif;letter-spacing:0;color:var(--text);margin:0}
+.credit .desk-top span,.credit .terms span{font:700 .78rem/1.5 monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.credit .terms,.credit .editors{display:grid;grid-template-columns:1fr 1fr;margin:18px 0;gap:12px}
+.credit .terms div{background:var(--bg);border-radius:8px;border-top:3px solid var(--highlight);padding:16px}
+.credit .terms div+div{border-color:var(--accent)}
+.credit .terms strong{display:block;font:700 clamp(1.5rem,4vw,2.6rem)/1.4 monospace}
+.credit .terms small{color:var(--muted)}
+.credit .editors{grid-template-columns:repeat(3,1fr);font-size:.9rem}
+.credit select,.credit button{background:var(--bg);color:var(--text);font:600 1rem/1.3 Interface,Arial,sans-serif;border:1px solid #516284;border-radius:8px;padding:12px;min-height:46px}
+.credit select{width:100%;margin-top:3px}
+.credit .actions{justify-content:start;margin:18px 0}
+.credit #try-credit{background:var(--accent);color:var(--ink);border-color:var(--accent)}
+.credit button:hover{filter:brightness(1.16)}
+.credit .condition,.credit .privacy{color:var(--muted);font-size:.94rem}
+.credit .outcome{padding:16px;background:var(--bg);border-radius:8px}
+.credit #decision{color:var(--accent)}
+.credit #decision[data-state="Blocked"]{color:#ff968c}
+.credit #decision[data-state="Posted"]{color:var(--highlight)}
+.credit .balance{border-bottom:1px solid var(--line);padding:14px 0;margin-bottom:14px}
+.credit .balance b{font-family:monospace;font-size:1.25rem;margin-left:6px}
+.credit summary{cursor:pointer;color:var(--link)}
+.credit #events{font:.88rem/1.6 monospace;padding-left:24px}
+.credit #events li{margin-bottom:8px}
+.credit .privacy{margin-top:18px}
+@media(max-width:620px){
+.credit .editors{grid-template-columns:1fr}
+.credit .terms{gap:6px}
+.credit .terms div{padding:10px}
+.credit .terms strong{font-size:clamp(1rem,5vw,1.5rem)}
+.credit .terms span{font-size:.69rem}
+.credit .actions button{width:100%}
+}
