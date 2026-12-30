@@ -2,6 +2,8 @@
 from pathlib import Path
 import json
 import hashlib
+from email.utils import format_datetime
+from datetime import date, datetime, timezone
 from html import escape
 from xml.etree import ElementTree as ET
 
@@ -36,7 +38,7 @@ from urllib.parse import quote
 ICON_URL = 'data:image/svg+xml,' + quote(FAVICON, safe='')
 
 def header(active):
-    links = [('index.html', 'Perspective', 'home'), ('evidence.html', 'Evidence', 'evidence'), ('approach.html', 'Approach', 'approach')]
+    links = [('index.html', 'Perspective', 'home'), ('evidence.html', 'Evidence', 'evidence'), ('approach.html', 'Approach', 'approach'), ('insights.html', 'Insights', 'insights')]
     nav = ''.join(f'<a href="{href}"' + (' aria-current="page"' if key == active else '') + f'>{name}</a>' for href, name, key in links)
     return f'''<a class="skip" href="#main">Skip to content</a>
     <header class="header"><div class="wrap nav"><a class="identity" href="index.html" aria-label="Tracy Anne Griffin Manning home"><span class="mark" aria-hidden="true">T</span><span>Tracy Anne Griffin Manning<small>Data &amp; AI Solutions Engineering · Austin, Texas</small></span></a><nav class="nav-links" aria-label="Main navigation">{nav}</nav></div></header>'''
@@ -44,10 +46,20 @@ def header(active):
 def footer():
     return '''<footer class="footer"><div class="wrap footer-row"><span>Tracy Anne Griffin Manning · Austin, Texas</span><nav class="footer-links" aria-label="Professional links"><a href="https://github.com/TAM-DS" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a><a href="https://www.linkedin.com/in/tracymanning" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a><a href="mailto:tmanning@post.harvard.edu">Email</a><a href="https://x.com/AgenticArch1" target="_blank" rel="noopener noreferrer">X<span class="visually-hidden"> (opens in a new tab)</span></a><a href="llms.txt">llms.txt</a></nav></div></footer>'''
 
-def page(filename, title, desc, active, body, scripts=''):
+RSS_LINK = '<link rel="alternate" type="application/rss+xml" title="Tracy Manning • Insights" href="/feed.xml">'
+
+
+def page(filename, title, desc, active, body, scripts='', article=None):
+    extra = ''
+    kind = 'website'
+    if article:
+        kind = 'article'
+        data = json.dumps(article, ensure_ascii=False).replace('<', r'\u003c')
+        extra = f'<script type="application/ld+json">{data}</script>'
     # Preserve the curated layout through an explicit source template.
     if filename == 'index.html':
         template = ROOT.joinpath("templates/index.html").read_text(encoding="utf-8")
+        template = template.replace("{{RSS_LINK}}", RSS_LINK)
         template = template.replace("{{PERSON_JSON}}", person_json()).replace(
             "{{PROFILE_DESCRIPTION}}", escape(PROFILE_DESCRIPTION))
         ROOT.joinpath(filename).write_text(template.replace("{{ASSET_VERSION}}", ASSET_VERSION).replace("{{PROJECT_COUNT}}", str(len(PROJECTS))), encoding="utf-8")
@@ -56,7 +68,7 @@ def page(filename, title, desc, active, body, scripts=''):
     for asset in ('projects.js', 'explorer.js'):
         scripts = scripts.replace(f'src="{asset}"', f'src="{asset}?v={ASSET_VERSION}"')
     ROOT.joinpath(filename).write_text(f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0B1020"><meta name="robots" content="index, follow"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{ORIGIN}{path}"><meta property="og:type" content="website"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" type="image/svg+xml" href="{ICON_URL}"><link rel="stylesheet" href="styles.css?v={ASSET_VERSION}"><script type="application/ld+json">{person_json()}</script>{scripts}</head><body>{header(active)}{body}{footer()}</body></html>''')
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#0B1020"><meta name="robots" content="index, follow"><title>{title}</title><meta name="description" content="{desc}"><link rel="canonical" href="{ORIGIN}{path}"><meta property="og:type" content="{kind}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:url" content="{ORIGIN}{path}"><link rel="icon" type="image/svg+xml" href="{ICON_URL}"><link rel="stylesheet" href="styles.css?v={ASSET_VERSION}"><script type="application/ld+json">{person_json()}</script>{extra}{RSS_LINK}{scripts}</head><body>{header(active)}{body}{footer()}</body></html>''')
 
 PROJECTS = json.loads(ROOT.joinpath('projects.js').read_text().split('=', 1)[1].strip().rstrip(';'))
 FEATURED = PROJECTS[:11]
@@ -87,9 +99,72 @@ evidence = evidence.replace('<noscript><div class="js-fallback">', '<noscript><d
 page('index.html', 'Tracy Anne Griffin Manning | Data & AI Solutions Engineering', 'Build for the 1%. Every number has to reconcile. Business judgment, governed systems, and inspectable evidence from Tracy Anne Griffin Manning, data and AI solutions engineering, technical sales and advisory professional in Austin, Texas.', 'home', home)
 page('evidence.html', 'Selected Evidence | Tracy Anne Griffin Manning', 'Explore the current project selection by business problem or capability, with architecture decisions, controls, trade-offs, and inspectable evidence.', 'evidence', evidence, '<script src="projects.js" defer></script><script src="explorer.js" defer></script>')
 page('approach.html', 'Architecture & AI Governance | Tracy Anne Griffin Manning', 'How Tracy Anne Griffin Manning designs human authority, current evidence, verified execution, and business accountability into AI systems.', 'approach', approach)
+# Publication metadata feeds HTML, RSS, sitemap and the plain-text index.
+
+STORIES = [{
+    'file': 'ad-impressions.html',
+    'title': '7,212 impressions. Would you approve the invoice?',
+    'date': date(2026, 12, 30),
+    'summary': 'Two totals agree, but 255 impressions fall on the wrong day. Compare billing rules and see how a streaming pipeline recovers after a crash.',
+    'project': 'ads-measurement-lakehouse',
+    'revision': '75b1eef06f0743c505af8f29b98843559b592630',
+}]
+
+
+def invoice_rows():
+    rows = []
+    for day, aired, received in [('Mon 2', 3605, 3474), ('Tue 3', 3607, 3614), ('Wed 4', 0, 124)]:
+        rows.append(f'<tr><th scope="row">{day}</th><td>{aired:,}</td>'
+                    f'<td><span class="arrival">{received:,}</span><span class="air">{aired:,}</span></td>'
+                    f'<td><span class="arrival">{received-aired:+}</span><span class="air">0</span></td></tr>')
+    return ''.join(rows)
+
+
+channel_root = ET.Element('rss', version='2.0')
+channel = ET.SubElement(channel_root, 'channel')
+ET.SubElement(channel, 'title').text = 'Insights by Tracy Anne Griffin Manning'
+ET.SubElement(channel, 'link').text = ORIGIN + '/insights.html'
+ET.SubElement(channel, 'description').text = 'Engineering case studies in data, AI and governance.'
+cards, reading = [], []
+for story in STORIES:
+    filename, title, summary = story['file'], story['title'], story['summary']
+    url = ORIGIN + '/' + filename
+    day = story['date']
+    display = day.strftime('%B %d, %Y')
+    source = next(p['repo'] for p in PROJECTS if p['id'] == story['project'])
+    revision = story['revision']
+    content = (ROOT/'templates'/filename).read_text()
+    for key, value in {'SOURCE': source, 'SHA': revision, 'SHORT': revision[:7],
+                       'DATE': day.isoformat(), 'DISPLAY_DATE': display, 'ROWS': invoice_rows()}.items():
+        content = content.replace('{{' + key + '}}', value)
+    metadata = {'@context': 'https://schema.org', '@type': 'TechArticle',
+                'headline': title, 'description': summary, 'url': url, 'mainEntityOfPage': url,
+                'datePublished': day.isoformat(), 'inLanguage': 'en-US',
+                'author': {'@type': 'Person', '@id': PERSON['@id'], 'name': PERSON['name'], 'url': PUBLIC_IDENTITY},
+                'citation': source + '/tree/' + revision}
+    page(filename, escape(title) + ' | Tracy Manning', escape(summary), 'insights', content, article=metadata)
+    cards.append(f'<article class="story-link"><time class="pub-label" datetime="{day}">{display}</time>'
+                 f'<h2><a href="{filename}">{escape(title)}</a></h2><p>{escape(summary)}</p>'
+                 f'<a href="{filename}">Read the case study →</a></article>')
+    reading.append(f'- [{title}]({url}): {summary}')
+    item = ET.SubElement(channel, 'item')
+    for tag, value in [('title', title), ('link', url), ('guid', url), ('description', summary),
+                       ('pubDate', format_datetime(datetime.combine(day, datetime.min.time(), timezone.utc), usegmt=True))]:
+        ET.SubElement(item, tag).text = value
+
+ET.indent(channel_root)
+ET.ElementTree(channel_root).write(ROOT/'feed.xml', encoding='utf-8', xml_declaration=True)
+insights = ('<main id="main" class="wrap publication"><span class="pub-label">Engineering case studies</span>'
+            '<h1>Insights</h1><p class="deck">Which decisions would you trust this system to make? '
+            'Test the assumptions and inspect the results.</p>' + ''.join(cards) +
+            '<a href="feed.xml">Subscribe via RSS</a></main>')
+page('insights.html', 'Engineering Insights | Tracy Anne Griffin Manning',
+     'Read technical case studies by Tracy Manning on data engineering, AI governance and the decisions behind production systems.', 'insights', insights)
+
 # List canonical HTML pages maintained in this repository.
 sitemap = ET.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-for route in ('/', '/approach.html', '/evidence.html', '/demo.html', '/glasshouse/'):
+for route in ('/', '/approach.html', '/evidence.html', '/demo.html', '/glasshouse/',
+              '/insights.html', *('/' + story['file'] for story in STORIES)):
     ET.SubElement(ET.SubElement(sitemap, 'url'), 'loc').text = ORIGIN + route
 ET.indent(sitemap)
 ET.ElementTree(sitemap).write(ROOT / 'sitemap.xml', encoding='utf-8', xml_declaration=True)
@@ -148,6 +223,11 @@ Tracy Anne Griffin Manning began in Wall Street trade settlements. In technical 
 - [Play GlassHouse]({ORIGIN}/glasshouse/): Explore five synthetic privacy decisions and verify the audit trail.
 - [BALLAST walkthrough]({ORIGIN}/demo.html): Interactive supply-chain decision walkthrough with synthetic scenarios and precomputed outcomes.
 
+## Insights
+
+- [Engineering case studies]({ORIGIN}/insights.html): Technical decisions and reproducible evidence.
+{chr(10).join(reading)}
+
 ## Featured projects
 
 {featured}
@@ -194,7 +274,7 @@ Repository contents and linked workflow evidence are authoritative for implement
 
 """)
 
-print('Generated three pages, Person JSON-LD, robots.txt, sitemap.xml and root llms.txt.')
+print('Generated portfolio, Insights, RSS, Person JSON-LD, robots.txt, sitemap.xml and root llms.txt.')
 
 
 

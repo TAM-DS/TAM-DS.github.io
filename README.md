@@ -16,7 +16,11 @@ Try the [interactive BALLAST walkthrough](https://tam-ds.github.io/demo.html). I
 ```bash
 python build.py
 python -m unittest discover -s tests -v
-git diff --exit-code -- index.html approach.html evidence.html robots.txt sitemap.xml llms.txt
+git diff --exit-code -- index.html approach.html evidence.html robots.txt sitemap.xml llms.txt insights.html ad-impressions.html feed.xml
 ```
 
 CI performs this build-drift check on every push and pull request. GitHub Pages serves `main` at the repository root; retain `.nojekyll`.
+
+## Publishing an Insight
+
+Add an entry to STORIES in build.py, newest first. Use a unique filename, publication date, project ID and full evidence commit SHA. Put the article body in templates/ under the same filename. Run the build and tests above. Commit the sources and generated pages, feed and sitemap together. Update the canonical route test for the new page.

@@ -105,7 +105,7 @@ class SiteTests(unittest.TestCase):
         self.assertIn('Sitemap: ' + origin + 'sitemap.xml', robots)
         urls = ElementTree.parse(ROOT/'sitemap.xml').findall(
             's:url/s:loc', {'s': 'http://www.sitemaps.org/schemas/sitemap/0.9'})
-        routes = ['', 'approach.html', 'evidence.html', 'demo.html', 'glasshouse/']
+        routes = ['', 'approach.html', 'evidence.html', 'demo.html', 'glasshouse/', 'insights.html', 'ad-impressions.html']
         self.assertCountEqual([el.text for el in urls], [origin + route for route in routes])
         for route in routes:
             file = route + 'index.html' if not route or route.endswith('/') else route
@@ -128,3 +128,40 @@ class SiteTests(unittest.TestCase):
             for item in person['subjectOf']:
                 self.assertIn(item['codeRepository'], profile)
                 self.assertTrue(item['description'])
+
+    def test_insights_feed_metadata_and_navigation(self):
+        import re
+        from xml.etree import ElementTree as ET
+        feed = ET.parse(ROOT / 'feed.xml')
+        item = feed.find('channel/item')
+        url = 'https://tam-ds.github.io/ad-impressions.html'
+        self.assertEqual(item.findtext('link'), url)
+        self.assertEqual(item.findtext('guid'), url)
+        self.assertIn(url, (ROOT / 'llms.txt').read_text())
+        for page in ('index', 'approach', 'evidence', 'insights', 'ad-impressions'):
+            html = (ROOT / (page + '.html')).read_text()
+            self.assertIn('href="insights.html"', html)
+            self.assertIn('type="application/rss+xml"', html)
+            self.assertNotIn('{{', html)
+            if page in ('insights', 'index'):
+                self.assertIn('href="ad-impressions.html"', html)
+        metadata = [json.loads(s) for s in re.findall(
+            r'<script type="application/ld\+json">(.*?)</script>', html)]
+        article = next(m for m in metadata if m['@type'] == 'TechArticle')
+        self.assertEqual(article['author']['@id'], metadata[0]['@id'])
+        self.assertEqual(article['headline'], item.findtext('title'))
+        self.assertEqual(article['url'], url)
+        self.assertIn(article['citation'], html.split('</head>')[1])
+
+    def test_invoice_dates_and_totals(self):
+        import re
+        html = (ROOT/'ad-impressions.html').read_text()
+        for basis, billed, errors in [('arrival', [3474, 3614, 124], [-131, 7, 124]),
+                                      ('air', [3605, 3607, 0], [0, 0, 0])]:
+            values = [int(s.replace(',', '')) for s in re.findall(
+                f'<span class="{basis}">([^<]+)</span>', html)]
+            self.assertEqual(values[::2], billed)
+            self.assertEqual(values[1::2], errors)
+            self.assertEqual(sum(billed), 7212)
+            self.assertEqual(sum(errors), 0)
+        self.assertIn('255 impressions', html)

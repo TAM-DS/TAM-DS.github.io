@@ -24,6 +24,11 @@ Tracy Anne Griffin Manning began in Wall Street trade settlements. In technical 
 - [Play GlassHouse](https://tam-ds.github.io/glasshouse/): Explore five synthetic privacy decisions and verify the audit trail.
 - [BALLAST walkthrough](https://tam-ds.github.io/demo.html): Interactive supply-chain decision walkthrough with synthetic scenarios and precomputed outcomes.
 
+## Insights
+
+- [Engineering case studies](https://tam-ds.github.io/insights.html): Technical decisions and reproducible evidence.
+- [7,212 impressions. Would you approve the invoice?](https://tam-ds.github.io/ad-impressions.html): Two totals agree, but 255 impressions fall on the wrong day. Compare billing rules and see how a streaming pipeline recovers after a crash.
+
 ## Featured projects
 
 - [GlassHouse](https://github.com/TAM-DS/glasshouse): An advertiser wants two reports that differ by one household. Could comparing the totals reveal whether that household saw an ad? Python and DuckDB reconciled all 282 settings across five synthetic scenarios. Limits: The examples use synthetic data and illustrative rules. They provide no guarantee of anonymity and do not represent any company’s internal systems.
