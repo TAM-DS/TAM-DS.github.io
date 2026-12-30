@@ -102,6 +102,13 @@ page('approach.html', 'Architecture & AI Governance | Tracy Anne Griffin Manning
 # Publication metadata feeds HTML, RSS, sitemap and the plain-text index.
 
 STORIES = [{
+    'file': 'ad-slot.html',
+    'title': 'Two AI agents. One ad slot. One expensive mistake.',
+    'date': date(2026, 12, 30),
+    'summary': 'Race two simulated sales agents for one 30-second ad. Compare double booking with an atomic reservation and audit the value of the extra promise.',
+    'source': 'https://github.com/TAM-DS/TAM-DS.github.io',
+    'assets': ['ad-slot.css', 'ad-slot.js'],
+}, {
     'file': 'ad-impressions.html',
     'title': '7,212 impressions. Would you approve the invoice?',
     'date': date(2026, 12, 30),
@@ -131,8 +138,14 @@ for story in STORIES:
     url = ORIGIN + '/' + filename
     day = story['date']
     display = day.strftime('%B %d, %Y')
-    source = next(p['repo'] for p in PROJECTS if p['id'] == story['project'])
-    revision = story['revision']
+    source = story.get('source') or next(p['repo'] for p in PROJECTS if p['id'] == story['project'])
+    revision = story.get('revision', 'main')
+    resources = ''
+    for asset in story.get('assets', []):
+        version = hashlib.sha256((ROOT/asset).read_bytes()).hexdigest()[:12]
+        href = f'{asset}?v={version}'
+        resources += (f'<link rel="stylesheet" href="{href}">' if asset.endswith('.css')
+                      else f'<script defer src="{href}"></script>')
     content = (ROOT/'templates'/filename).read_text()
     for key, value in {'SOURCE': source, 'SHA': revision, 'SHORT': revision[:7],
                        'DATE': day.isoformat(), 'DISPLAY_DATE': display, 'ROWS': invoice_rows()}.items():
@@ -142,7 +155,7 @@ for story in STORIES:
                 'datePublished': day.isoformat(), 'inLanguage': 'en-US',
                 'author': {'@type': 'Person', '@id': PERSON['@id'], 'name': PERSON['name'], 'url': PUBLIC_IDENTITY},
                 'citation': source + '/tree/' + revision}
-    page(filename, escape(title) + ' | Tracy Manning', escape(summary), 'insights', content, article=metadata)
+    page(filename, escape(title) + ' | Tracy Manning', escape(summary), 'insights', content, scripts=resources, article=metadata)
     cards.append(f'<article class="story-link"><time class="pub-label" datetime="{day}">{display}</time>'
                  f'<h2><a href="{filename}">{escape(title)}</a></h2><p>{escape(summary)}</p>'
                  f'<a href="{filename}">Read the case study →</a></article>')
