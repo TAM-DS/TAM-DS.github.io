@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>Insights by Tracy Anne Griffin Manning</title>
+    <link>https://tam-ds.github.io/insights.html</link>
+    <description>Engineering case studies in data, AI and governance.</description>
+    <item>
+      <title>7,212 impressions. Would you approve the invoice?</title>
+      <link>https://tam-ds.github.io/ad-impressions.html</link>
+      <guid>https://tam-ds.github.io/ad-impressions.html</guid>
+      <description>Two totals agree, but 255 impressions fall on the wrong day. Compare billing rules and see how a streaming pipeline recovers after a crash.</description>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+  </channel>
+</rss>
