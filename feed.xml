@@ -5,6 +5,13 @@
     <link>https://tam-ds.github.io/insights.html</link>
     <description>Engineering case studies in data, AI and governance.</description>
     <item>
+      <title>The model can be probabilistic. The commitment must be deterministic.</title>
+      <link>https://tam-ds.github.io/agent-authority.html</link>
+      <guid>https://tam-ds.github.io/agent-authority.html</guid>
+      <description>Finance approved a $250,000 ad credit. Can an AI agent issue $249,999? Test approval scope, spending limits and duplicate requests in your browser.</description>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+    </item>
+    <item>
       <title>Two AI agents. One ad slot. One expensive mistake.</title>
       <link>https://tam-ds.github.io/ad-slot.html</link>
       <guid>https://tam-ds.github.io/ad-slot.html</guid>

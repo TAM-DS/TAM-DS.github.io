@@ -1,0 +1,89 @@
+<main id="main" class="wrap publication credit">
+<article>
+<header>
+<a class="pub-label" href="insights.html">← Insights</a> &nbsp; / &nbsp; Agent governance
+<h1>The model can be probabilistic.<br><em>The commitment must be deterministic.</em></h1>
+<p class="deck">Finance approved a $250,000 credit. I took one dollar off. Should the agent still be allowed to issue it?</p>
+<p class="byline">Tracy Anne Griffin Manning · <time datetime="{{DATE}}">{{DISPLAY_DATE}}</time> · Interactive case study</p>
+</header>
+
+<section class="desk" aria-labelledby="desk-title">
+<div class="desk-top"><h2 id="desk-title">Advertising credit</h2><span>Simulation · USD</span></div>
+<div class="terms">
+<div><span>Finance approved</span><strong id="authorized">$250,000</strong><small id="approved-for">Summit · Delivery report 7</small></div>
+<div><span>Agent proposes</span><strong id="proposed">$249,999</strong><small id="proposed-for">Summit · Delivery report 7</small></div>
+</div>
+<div class="editors">
+<label>Proposed credit
+<select id="amount">
+<option value="249999">$249,999</option>
+<option value="250000">$250,000</option>
+<option value="250001">$250,001</option>
+</select></label>
+<label>Advertiser
+<select id="buyer"><option>Summit</option><option>Northstar</option></select></label>
+<label>Delivery report
+<select id="revision"><option value="7">Original · v7</option><option value="8">Revised · v8</option></select></label>
+</div>
+<p class="condition">Finance signed off on the exact amount, advertiser and report. The agent has a separate $250,000 limit.</p>
+<div class="actions">
+<button id="try-credit" type="button" disabled>Try to issue credit</button>
+<button id="approve-credit" type="button" disabled>Simulate Finance approval</button>
+<button id="reset-credit" type="button" disabled>Reset</button>
+</div>
+<noscript>Enable JavaScript to run the simulation. The decision rules are explained below.</noscript>
+<div class="outcome" role="status" aria-live="polite" aria-atomic="true">
+<strong id="decision">Ready for review</strong>
+<p id="reason">Try the one-dollar change first. Then approve the revision and issue the credit twice.</p>
+</div>
+<div class="balance"><span>Credits issued <b id="count">0</b></span><span>Total posted <b id="posted">$0</b></span></div>
+<details open><summary>Decision history · Case AD-204</summary><ol id="events"></ol></details>
+<p class="privacy">Fictional data. Both roles run in this browser. No model calls, payments or external writes. Reset or refresh clears the history.</p>
+</section>
+
+<div class="copy">
+<h2>Who authorized the dollar?</h2>
+<p>In <a href="ad-slot.html">the double-booking demo</a>, two advertisers bought one commercial. Suppose the advertiser who lost the spot agrees to a $250,000 credit. The agent checks the delivery report again and calculates $249,999.</p>
+<p>The CFO saves a dollar. The account executive gets to explain why we broke a written agreement to do it.</p>
+<p>When I worked in Wall Street settlements, a difference of one dollar gave me a reason to look again. It could mean two people were working from different versions of the same trade. Here, the difference tells us the software is about to act on terms Finance never reviewed.</p>
+<blockquote>“Up to $250,000” and “exactly $250,000 to Summit” are two different instructions.</blockquote>
+<h2>Try to get the wrong credit through</h2>
+<p><strong>Change the recipient.</strong> Reset, select $250,000 and switch to Northstar. Every dollar reconciles. The money is still going to the wrong account.</p>
+<p><strong>Change the evidence.</strong> Reset, select $250,000 and choose report v8. The amount hasn’t moved, but Finance reviewed v7. A fresh approval must reference the revised report.</p>
+<p><strong>Override the limit.</strong> Pick $250,001 and simulate approval. Finance can endorse the amount. This agent still lacks authority to post it. A separate process handles larger credits.</p>
+<p><strong>Lose the response.</strong> Reset, select $250,000 and issue twice. The second attempt returns the first receipt. The ledger stays at one credit. Change the amount after posting and the system refuses to reuse that case for different terms.</p>
+</div>
+
+<figure class="pipeline">
+<figcaption>From recommendation to receipt</figcaption>
+<ol>
+<li><b>Propose</b>The agent drafts the credit.</li>
+<li><b>Authorize</b>Finance approves specific terms.</li>
+<li><b>Decide</b>Check the case, limit and approval.</li>
+<li><b>Reconcile</b>Post once and retain the receipt.</li>
+</ol>
+<p>One case permits one credit. A change after posting requires a separate adjustment.</p>
+</figure>
+
+<div class="copy">
+<h2>Would I make Finance review every dollar?</h2>
+<p>For a negotiated settlement, yes. For routine service credits, I’d consider letting the agent work within a preapproved range. That saves review time, provided the policy also defines eligible customers, the calculation and an aggregate limit. Otherwise, a series of small credits can exceed the authority we meant to delegate.</p>
+<p>Deterministic means the same request, approval, policy and ledger state lead to the same decision. The model can offer a different recommendation tomorrow. It cannot rewrite the rules that govern today’s commitment.</p>
+<h2>What I’d require in production</h2>
+<p>The browser lets you play both roles so you can test the policy. A production service would authenticate the approver separately, retrieve the current delivery report from its source and recheck permissions at execution. It would enforce the case key in a shared database and commit the credit and its receipt together.</p>
+<p>For an external billing system, I’d send a stable request ID and reconcile the provider’s receipt before retrying an uncertain outcome. A local log alone cannot prove the customer received the credit.</p>
+<blockquote>My favorite vendor test is a one-dollar change after approval. Show me who can stop it, and show me what actually posted.</blockquote>
+</div>
+<aside class="sources" aria-label="Implementation and evidence">
+<h2>Inspect the evidence</h2>
+<p>These two projects informed the design. The credit exercise runs independently of both.</p>
+<ul>
+<li><a href="https://github.com/TAM-DS/agent-foundry/tree/e5bfcca0da549c9bc5bf73d03e7350786eac041a">Agent Foundry</a> ties deployment approval to a specific artifact in an AWS development environment. The credit demo applies that idea to a negotiated amount.</li>
+<li><a href="https://github.com/TAM-DS/guardrails-mcp/tree/01a116577e71be297a1055f8610715efcc51fbeb">GuardRails-MCP</a> compares prompts on six fictional outreach cases. Its evaluation record helps a person decide whether to release a change.</li>
+</ul>
+<p>Inspect the <a href="{{SOURCE}}/blob/main/credit-policy.js">decision rules</a> and <a href="{{SOURCE}}/blob/main/tests/credit.test.js">test cases</a>. From the <a href="{{SOURCE}}/tree/main">portfolio repository</a>, run with Node.js 20 or later.</p>
+<pre>node --test tests/credit.test.js</pre>
+<p><a href="ad-impressions.html">Check the delivery data behind the invoice →</a></p>
+</aside>
+</article>
+</main>
